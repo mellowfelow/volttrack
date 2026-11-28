@@ -40,7 +40,9 @@ builder the API sends — keep every editable value an argument of both. The pre
 the editor on every screen size (client request) and the composer has a "Paste details" tab
 (`parsePastedDetails` — must never drop pasted text). The global `overflow-x:hidden` on `body` breaks
 `position:sticky`, so `admin.css` overrides it for the portal. Order statuses:
-`pending → payment-sent → payment-confirmed (screenshot) → verified`.
+Orders + enquiries are de-duplicated twice (2026-11-28 fix: repeat taps sent every email again): the
+submit button locks in the browser and `src/lib/dedupe.js` claims the submission server-side (fails open).
+Order statuses: `pending → payment-sent → payment-confirmed (screenshot) → verified`.
 
 ## Electric quads (added 2026-11-11)
 `src/config/quads-data.js` holds the quad categories/brands/products (hub `electric-quad-bikes` + `adult-electric-quads`

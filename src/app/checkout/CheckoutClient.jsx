@@ -23,6 +23,16 @@ export default function CheckoutClient() {
   const [plan, setPlan] = useState(SITE.paymentPlans[0].id)
   const [error, setError] = useState('')
   const [orderNumber] = useState(genOrderNumber)
+  const [placing, setPlacing] = useState(false)
+  // The ref locks instantly; state alone would let a fast second tap through.
+  const lock = useRef(false)
+
+  // Coming back with the browser's Back button must not leave the button stuck.
+  useEffect(() => {
+    const unlock = (e) => { if (e.persisted) { lock.current = false; setPlacing(false) } }
+    window.addEventListener('pageshow', unlock)
+    return () => window.removeEventListener('pageshow', unlock)
+  }, [])
 
   useEffect(() => {
     setItems(getCart())
@@ -50,8 +60,11 @@ export default function CheckoutClient() {
 
   function onSubmit(e) {
     e.preventDefault()
+    if (lock.current) return
     setError('')
     if (!items.length) { setError('Your cart is empty.'); return }
+    lock.current = true
+    setPlacing(true)
     const form = formRef.current
     const done = () => {
       // Snapshot the order for the thank-you page before the cart is cleared —
@@ -78,7 +91,11 @@ export default function CheckoutClient() {
       clearCart()
       window.location.href = THANK_YOU
     }
-    const fail = () => setError('Something went wrong submitting your order. Please use the chat button or the contact page to reach us.')
+    const fail = () => {
+      lock.current = false
+      setPlacing(false)
+      setError('Something went wrong submitting your order. Please use the chat button or the contact page to reach us.')
+    }
 
     if (FORMS.provider === 'web3forms') {
       if (keyPending) { done(); return }
@@ -110,7 +127,7 @@ export default function CheckoutClient() {
       .catch(fail)
   }
 
-  if (items.length === 0) {
+  if (items.length === 0 && !placing) {
     return (
       <section className="section" style={{ paddingTop: 8 }}>
         <div className="container">
@@ -254,7 +271,10 @@ export default function CheckoutClient() {
               ) : null}
 
               {error ? <p style={{ color: '#b91c1c', fontWeight: 600 }}>{error}</p> : null}
-              <button type="submit" className="btn" style={{ width: '100%' }}>Place order</button>
+              <button type="submit" className="btn" style={{ width: '100%' }} disabled={placing} aria-busy={placing}>
+                {placing ? 'Placing your order…' : 'Place order'}
+              </button>
+              {placing ? <p className="form-note" role="status">This can take a few seconds. Please keep this page open.</p> : null}
               <p className="form-note">
                 {SITE.financing}. {isCrypto ? 'Crypto orders show wallet details immediately; we confirm stock and final pricing once your payment is verified' : `We confirm stock and final pricing, then email your ${selected.label} payment details`} —
                 no card is charged online. Prices are estimates and may change due to import tariffs.

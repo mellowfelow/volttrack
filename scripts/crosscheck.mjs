@@ -304,6 +304,19 @@ else pass('41 design: motion gated (.js-anim), CLS-safe')
   else pass('payments: site copy does not advertise unavailable cards')
 }
 
+// ── Duplicate orders: locked button in the browser, claim on the server ──
+{
+  for (const f of ['src/app/api/order/route.js', 'src/app/api/contact/route.js']) {
+    if (!read(resolve(root, f)).includes('claimSubmission(')) fail(`duplicates: ${f} does not claim the submission`)
+    else pass(`duplicates: ${f} guarded`)
+  }
+  for (const f of ['src/app/checkout/CheckoutClient.jsx', 'src/components/WebForm.jsx']) {
+    const src = read(resolve(root, f))
+    if (!src.includes('if (lock.current) return') || !/disabled=\{(placing|sending)\}/.test(src)) fail(`duplicates: ${f} submit button is not locked`)
+    else pass(`duplicates: ${f} locked`)
+  }
+}
+
 console.log(`\ncrosscheck: ${passes} passed, ${fails} failed`)
 if (fails > 0) { console.error('CROSSCHECK FAILED'); process.exit(1) }
 console.log('CROSSCHECK PASSED')

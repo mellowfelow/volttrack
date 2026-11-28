@@ -57,6 +57,14 @@ export async function set(key, value) {
   return command(['SET', key, JSON.stringify(value)])
 }
 
+// Atomic "create only" with an expiry. True when this call created the key (or
+// when Redis isn't configured, so nothing is ever blocked by a missing store).
+export async function setIfAbsent(key, value, ttlSeconds) {
+  if (!isRedisConfigured()) return true
+  const result = await command(['SET', key, JSON.stringify(value), 'NX', 'EX', String(ttlSeconds)])
+  return result === 'OK'
+}
+
 export async function get(key) {
   const raw = await command(['GET', key])
   if (raw == null) return null

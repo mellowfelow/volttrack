@@ -11,12 +11,18 @@ import { FORMS } from '@/config/site'
 export default function WebForm({ subject, thankYou, children }) {
   const formRef = useRef(null)
   const [error, setError] = useState('')
+  const [sending, setSending] = useState(false)
+  const lock = useRef(false)
   const keyPending = !FORMS.web3formsKey || FORMS.web3formsKey.startsWith('YOUR-')
 
   function onSubmit(e) {
     e.preventDefault()
+    if (lock.current) return
+    lock.current = true
+    setSending(true)
     setError('')
     const form = formRef.current
+    const unlock = () => { lock.current = false; setSending(false) }
 
     if (FORMS.provider === 'web3forms') {
       if (keyPending) { window.location.href = thankYou; return }
@@ -31,6 +37,7 @@ export default function WebForm({ subject, thankYou, children }) {
           else throw new Error((res.data && res.data.message) || 'Submission failed')
         })
         .catch(() => {
+          unlock()
           setError(
             'Sorry — something went wrong sending your message. Please email us or use the chat button and try again in a moment.',
           )
@@ -53,6 +60,7 @@ export default function WebForm({ subject, thankYou, children }) {
         }
       })
       .catch(() => {
+        unlock()
         setError(
           'Sorry — something went wrong sending your message. Please email us or use the chat button and try again in a moment.',
         )
@@ -73,7 +81,7 @@ export default function WebForm({ subject, thankYou, children }) {
       <input type="checkbox" name="botcheck" className="hp" tabIndex={-1} autoComplete="off" />
       <div onChange={(e) => e.target.type === 'email' && syncReplyto(e)}>{children}</div>
       {error ? <p style={{ color: '#b91c1c', fontWeight: 600 }}>{error}</p> : null}
-      <button type="submit" className="btn">Send</button>
+      <button type="submit" className="btn" disabled={sending} aria-busy={sending}>{sending ? 'Sending…' : 'Send'}</button>
     </form>
   )
 }

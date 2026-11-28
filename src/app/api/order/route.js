@@ -4,6 +4,7 @@
 import { NextResponse } from 'next/server'
 import { SITE, FORMS } from '@/config/site'
 import { saveOrder, generateOrderNumber } from '@/lib/orderStore'
+import { submissionKey, claimSubmission, releaseSubmission } from '@/lib/dedupe'
 import { sendMail } from '@/lib/mailer'
 import { buildEmailHtml } from '@/lib/emailTemplate'
 import { money, firstName, matchMethod, isPayIn4, isFreightOrder } from '@/lib/order'
@@ -41,6 +42,21 @@ export async function POST(req) {
   const data = await readData(req)
   if (data.botcheck) return NextResponse.json({ ok: true, delivered: false })
 
+  // One order, one save, one set of emails — however many times it arrives.
+  const claim = submissionKey('order', [data.order_number, data.email, data.order, data.total_usd, data.payment_choice, data.payment_plan])
+  if (!(await claimSubmission(claim))) {
+    console.log('[order] duplicate ignored:', data.order_number)
+    return NextResponse.json({ ok: true, orderNumber: data.order_number, duplicate: true })
+  }
+  try {
+    return await placeOrder(data)
+  } catch (e) {
+    await releaseSubmission(claim)
+    throw e
+  }
+}
+
+async function placeOrder(data) {
   const orderNumber = data.order_number || generateOrderNumber(SITE.reply.orderPrefix)
   const items = parseItems(data.order)
   const amountDue = Number(data.total_usd) || 0

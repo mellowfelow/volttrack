@@ -4,6 +4,7 @@
 import { NextResponse } from 'next/server'
 import { SITE, FORMS } from '@/config/site'
 import { saveEnquiry } from '@/lib/enquiryStore'
+import { submissionKey, claimSubmission, releaseSubmission } from '@/lib/dedupe'
 import { sendMail } from '@/lib/mailer'
 import { buildEmailHtml } from '@/lib/emailTemplate'
 
@@ -34,6 +35,21 @@ export async function POST(req) {
   const data = await readData(req)
   if (data.botcheck) return NextResponse.json({ ok: true, delivered: false })
 
+  // The same form sent twice makes one enquiry and one email.
+  const claim = submissionKey('enquiry', Object.keys(data).sort().flatMap((k) => [k, data[k]]))
+  if (!(await claimSubmission(claim))) {
+    console.log('[contact] duplicate ignored')
+    return NextResponse.json({ ok: true, duplicate: true })
+  }
+  try {
+    return await handleEnquiry(data)
+  } catch (e) {
+    await releaseSubmission(claim)
+    throw e
+  }
+}
+
+async function handleEnquiry(data) {
   const type = classify(data)
   const label = type === 'wholesale' ? 'Wholesale application' : type === 'bulk' ? 'Bulk order enquiry' : 'Contact enquiry'
   const adminEmail = SITE.reply.channels.email || FORMS.contactEmail
