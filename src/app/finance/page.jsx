@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { SITE } from '@/config/site'
+import { SITE, paymentMethodSentence } from '@/config/site'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import FaqAccordion from '@/components/FaqAccordion'
 import CryptoWallets from '@/components/CryptoWallets'
@@ -7,13 +7,13 @@ import { buildMetadata, JsonLd, url } from '@/lib/seo'
 
 const FAQS = [
   { q: 'Do you offer financing on electric dirt bikes?', a: 'Yes. VoltTrack offers Pay-in-4 financing on eligible bikes, letting you split the cost into four instalments. Availability depends on the product and approval — contact us and we will confirm what applies to the bike you want.' },
-  { q: 'What payment methods does VoltTrack accept?', a: 'We accept credit card, bank / wire transfer, Apple Pay, Cash App, Chime, Zelle and cryptocurrency (Bitcoin and Tether USDT). Pay-in-4 financing can be applied on top of these on eligible bikes. Paying with crypto saves 10%, applied automatically at checkout.' },
+  { q: 'What payment methods does VoltTrack accept?', a: `We accept ${paymentMethodSentence()}. Pay-in-4 financing can be applied on top of these on eligible bikes. Paying with crypto saves 10%, applied automatically at checkout.` },
   { q: 'Is a credit check required for Pay-in-4?', a: 'Financing is subject to approval, and terms depend on the provider and your circumstances. We will explain exactly what is involved for your order before anything is finalised — there are no surprises, and you are never committed until you confirm.' },
 ]
 
 export const metadata = buildMetadata({
   title: 'Electric Dirt Bike Financing — Pay in 4',
-  description: 'Finance your electric dirt bike with VoltTrack. Pay-in-4 on eligible bikes, plus card, bank/wire, Apple Pay, Cash App, Chime, Zelle and crypto (save 10%).',
+  description: 'Finance your electric dirt bike with VoltTrack. Pay-in-4 on eligible bikes, plus bank wire, Apple Pay, Cash App, Chime, Zelle and crypto (save 10%).',
   path: '/finance/',
 })
 
@@ -35,7 +35,7 @@ export default function FinancePage() {
           <h1>Electric Dirt Bike Financing</h1>
           <p className="lead">
             Spread the cost of your electric dirt bike with Pay-in-4 on eligible bikes, and pay
-            however suits you — card, bank / wire transfer, Apple Pay, Cash App, Chime, Zelle or crypto.
+            however suits you — {paymentMethodSentence('or', 'crypto')}.
           </p>
 
           <h2>Pay in 4 — interest-free instalments</h2>

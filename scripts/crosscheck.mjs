@@ -286,6 +286,24 @@ else pass('41 design: motion gated (.js-anim), CLS-safe')
   else pass('crypto: thank-you panel + order route wired')
 }
 
+// ── Payment methods: everything checkout offers must be repliable ──
+{
+  const { PAYMENT_METHODS, SITE } = await import(pathToFileURL(resolve(root, 'src/config/site.js')).href)
+  if (SITE.paymentMethods !== PAYMENT_METHODS) fail('payments: SITE.paymentMethods must be the PAYMENT_METHODS registry')
+  const ids = new Set()
+  for (const m of PAYMENT_METHODS) {
+    if (ids.has(m.id)) fail('payments: duplicate method id ' + m.id)
+    ids.add(m.id)
+    if (m.disabled) continue
+    if (!m.opening || !m.closing || !m.hint) fail(`payments: ${m.id} is missing hint/opening/closing wording`)
+    else if (!m.crypto && !(m.fields || []).some((f) => f.required)) fail(`payments: ${m.id} has no required detail field for the reply composer`)
+    else pass(`payments: ${m.id} can be replied to`)
+  }
+  const copy = ['src/app/finance/page.jsx', 'src/app/checkout/page.jsx', 'src/config/site.js'].map((f) => read(resolve(root, f))).join('\n')
+  if (/accepts? credit card|pay by card/i.test(copy) && PAYMENT_METHODS.some((m) => m.id === 'credit-card' && m.disabled)) fail('payments: site copy advertises cards while checkout has them disabled')
+  else pass('payments: site copy does not advertise unavailable cards')
+}
+
 console.log(`\ncrosscheck: ${passes} passed, ${fails} failed`)
 if (fails > 0) { console.error('CROSSCHECK FAILED'); process.exit(1) }
 console.log('CROSSCHECK PASSED')

@@ -1,70 +1,49 @@
 'use client'
 import { useEffect, useState } from 'react'
-import Link from 'next/link'
-import { useAdminContextPasscode } from '@/components/admin/AdminPasscodeContext'
-import { OrderStatusBadge } from '@/components/admin/StatusBadge'
-import { money } from '@/lib/order'
+import { useRecord } from '@/components/admin/useRecord'
+import { OrderRow } from '@/components/admin/Rows'
+import { ORDER_LABELS } from '@/components/admin/StatusBadge'
+
+const EMPTY = []
+const FILTERS = [{ id: 'all', label: 'All' }, ...Object.entries(ORDER_LABELS).map(([id, label]) => ({ id, label }))]
 
 export default function OrdersPage() {
-  const passcode = useAdminContextPasscode()
-  const [orders, setOrders] = useState([])
-  const [loading, setLoading] = useState(true)
-  const [failed, setFailed] = useState(false)
+  const { data: orders, setData, loading, failed, passcode } = useRecord('/api/admin/orders', 'orders', EMPTY)
+  const [filter, setFilter] = useState('all')
+  const [query, setQuery] = useState('')
 
+  // Dashboard tiles deep-link here with ?status=
   useEffect(() => {
-    if (!passcode) return
-    fetch('/api/admin/orders', { headers: { 'X-Admin-Passcode': passcode } })
-      .then((r) => r.json())
-      .then((d) => setOrders(d.orders || []))
-      .catch(() => setFailed(true))
-      .finally(() => setLoading(false))
-  }, [passcode])
+    const s = new URLSearchParams(window.location.search).get('status')
+    if (s && ORDER_LABELS[s]) setFilter(s)
+  }, [])
 
   async function handleDelete(ref) {
-    if (!confirm(`Delete order ${ref}?`)) return
-    await fetch(`/api/admin/orders/${encodeURIComponent(ref)}`, { method: 'DELETE', headers: { 'X-Admin-Passcode': passcode } })
-    setOrders((prev) => prev.filter((o) => o.orderNumber !== ref))
+    if (!window.confirm(`Delete order ${ref}? This cannot be undone.`)) return
+    const res = await fetch(`/api/admin/orders/${encodeURIComponent(ref)}`, { method: 'DELETE', headers: { 'X-Admin-Passcode': passcode } })
+    if (res.ok) setData((prev) => prev.filter((o) => o.orderNumber !== ref))
   }
 
-  if (loading) return <p style={{ padding: 24, color: '#888' }}>Loading orders…</p>
+  const q = query.trim().toLowerCase()
+  const matches = (o, id) => id === 'all' || (o.status || 'pending') === id
+  const shown = orders.filter((o) => matches(o, filter) && (!q || [o.orderNumber, o.customerName, o.customerEmail, o.paymentMethod].join(' ').toLowerCase().includes(q)))
 
   return (
     <div>
       <h1 className="admin-page-title">Orders</h1>
       {failed ? <div className="alert alert-error">Couldn’t load orders — refresh and try again.</div> : null}
-      {orders.length === 0 ? (
-        <div className="empty-state">
-          <p>No orders yet.</p>
-        </div>
+      <input type="search" className="form-input search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search name, email, order number or method" aria-label="Search orders" />
+      <div className="filter-pills" role="group" aria-label="Filter orders">
+        {FILTERS.map((f) => (
+          <button key={f.id} type="button" onClick={() => setFilter(f.id)} className={`filter-pill${filter === f.id ? ' active' : ''}`} aria-pressed={filter === f.id}>
+            {f.label} ({orders.filter((o) => matches(o, f.id)).length})
+          </button>
+        ))}
+      </div>
+      {shown.length ? (
+        <ul className="row-list">{shown.map((o) => <OrderRow key={o.orderNumber} order={o} onDelete={handleDelete} />)}</ul>
       ) : (
-        <div>
-          {orders.map((o) => {
-            const date = o.createdAt ? new Date(o.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '—'
-            const href = `/admin/orders/${encodeURIComponent(o.orderNumber)}/`
-            return (
-              <div key={o.orderNumber} className="item-card">
-                <div className="item-card-header">
-                  <Link href={href} className="mono" style={{ fontSize: 13, fontWeight: 700, color: '#1d4ed8', textDecoration: 'none' }}>
-                    {o.orderNumber}
-                  </Link>
-                  <OrderStatusBadge status={o.status} />
-                  {o.channel ? <span className="status-badge" style={{ background: '#f3f4f6', color: '#555' }}>{o.channel}</span> : null}
-                </div>
-                <div className="item-card-name">{o.customerName}</div>
-                <div className="item-card-meta">
-                  {o.customerEmail || o.customerPhone || 'No contact'} · {o.paymentMethod || '—'} · {date}
-                </div>
-                <div className="item-card-footer">
-                  <span className="item-card-amount">{money(o.amountDue)}</span>
-                  <div className="action-row">
-                    <Link href={href} className="btn-sm">View</Link>
-                    <button onClick={() => handleDelete(o.orderNumber)} className="btn-danger">Delete</button>
-                  </div>
-                </div>
-              </div>
-            )
-          })}
-        </div>
+        <div className="empty-state"><p>{loading ? 'Loading orders…' : orders.length ? 'No orders match.' : 'No orders yet — they appear here once customers check out.'}</p></div>
       )}
     </div>
   )

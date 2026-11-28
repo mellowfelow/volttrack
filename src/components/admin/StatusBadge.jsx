@@ -1,7 +1,8 @@
-const ORDER_LABELS = {
-  pending: 'Pending',
-  'payment-sent': 'Details sent',
-  'payment-confirmed': 'Paid — verify',
+export const ORDER_LABELS = {
+  pending: 'Needs payment details',
+  'payment-sent': 'Awaiting payment',
+  'payment-confirmed': 'Screenshot — verify',
+  verified: 'Paid',
 }
 
 export function OrderStatusBadge({ status }) {

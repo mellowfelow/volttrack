@@ -36,10 +36,11 @@ export async function getEnquiry(id) {
   return get(KEY(id))
 }
 
-export async function markEnquiryReplied(id) {
+export async function markEnquiryReplied(id, reply) {
   const e = await getEnquiry(id)
   if (!e) return false
   e.status = 'replied'
+  if (reply) e.replies = [...(e.replies || []), { ...reply, sentAt: new Date().toISOString() }].slice(-20)
   await set(KEY(id), e)
   return true
 }

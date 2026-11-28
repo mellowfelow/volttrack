@@ -1,55 +1,125 @@
-// Payment-method parts + standing terms — one source, rendered to email HTML,
-// WhatsApp text and JSX. Everything reads from SITE.reply.
-import { SITE } from '@/config/site'
-import { escapeHtml } from '@/lib/emailTemplate'
+// Order + payment-method logic — one source, used by checkout, the admin
+// composer, every email and the customer pages. Methods live in PAYMENT_METHODS.
+import { SITE, PRODUCTS, PARTS, CRYPTO_WALLETS } from '@/config/site'
 
 export function money(n) {
   const { symbol, code } = SITE.reply.currency
   return `${symbol}${Number(n || 0).toLocaleString('en-US')} ${code}`
 }
 
-export function findMethod(methodId) {
-  return SITE.reply.paymentMethods.find((m) => m.id === methodId) || SITE.reply.paymentMethods[0]
+// Catch-all for an order whose method isn't in the list (old data, or a method
+// since removed). It must never silently turn into a different real method.
+export const OTHER_METHOD = {
+  id: 'other',
+  label: 'Other / custom',
+  opening: 'You can send {amount} by {method} using the details below.',
+  closing: 'After sending, upload a screenshot of the completed payment so we can match it to your order.',
+  fields: [
+    { label: 'Send payment to', required: true },
+    { label: 'Recipient name' },
+  ],
 }
 
-function fill(tpl, amount, ref) {
+// Methods the admin can reply with: everything checkout offers, plus "Other".
+export const REPLY_METHODS = [...SITE.paymentMethods.filter((m) => !m.disabled), OTHER_METHOD]
+
+// Accepts an id ('apple-pay') or a stored label ('Apple Pay'). Returns null when unknown.
+export function matchMethod(value) {
+  const v = String(value || '').trim().toLowerCase()
+  if (!v) return null
+  return REPLY_METHODS.find((m) => m.id === v || m.label.toLowerCase() === v) || null
+}
+
+export function findMethod(value) {
+  return matchMethod(value) || OTHER_METHOD
+}
+
+// The method the customer chose at checkout.
+export function orderMethod(order) {
+  return matchMethod(order?.paymentMethodId) || findMethod(order?.paymentMethod)
+}
+
+// Customer-facing method name. For "other" we keep what the order actually says.
+export function methodName(methodId, order, override) {
+  if (override) return override
+  const m = findMethod(methodId)
+  if (m.id !== 'other') return m.label
+  return order?.paymentMethod || 'your chosen payment method'
+}
+
+export function isPayIn4(order) {
+  return /pay[\s-]*in[\s-]*4/i.test(order?.paymentPlan || '')
+}
+
+// What the customer owes right now. Pay-in-4 orders owe the first instalment only.
+export function orderDueNow(order) {
+  const total = Number(order?.amountDue) || 0
+  if (order?.amountDueNow != null && Number(order.amountDueNow) > 0) return Number(order.amountDueNow)
+  return isPayIn4(order) ? Math.round(total / 4) : total
+}
+
+// Freight items (electric quads, UTVs) never get the free-shipping line.
+export function isFreightOrder(order) {
+  if (order?.freight) return true
+  const names = [...PRODUCTS, ...PARTS].filter((p) => p.freight).map((p) => p.name)
+  return (order?.items || []).some((i) => names.some((n) => String(i.name || '').startsWith(n)))
+}
+
+export function firstName(name) {
+  const first = String(name || '').trim().split(/\s+/)[0]
+  return first || 'there'
+}
+
+export function fillTokens(tpl, { amount, ref, method } = {}) {
   return String(tpl || '')
     .replace(/\{amount\}/g, money(amount))
     .replace(/\{ref\}/g, ref || '')
+    .replace(/\{method\}/g, method || '')
 }
 
-// { opening, closing, method } with {amount}/{ref} tokens resolved.
-export function paymentMethodParts(methodId, amount, ref) {
+// Default opening/closing wording for a method, with tokens resolved.
+export function paymentMethodParts(methodId, amount, ref, label) {
   const method = findMethod(methodId)
+  const vars = { amount, ref, method: label || method.label }
   return {
     method,
-    opening: fill(method.opening, amount, ref),
-    closing: fill(method.closing, amount, ref),
+    opening: fillTokens(method.opening, vars),
+    closing: fillTokens(method.closing, vars),
   }
 }
 
-// Standing terms appended to every payment email + WhatsApp message.
-export function paymentTermsLines(ref, methodId) {
+// "Good to know" lines under every payment request.
+export function paymentTermsLines(order, methodId) {
   const r = SITE.reply
   const method = findMethod(methodId)
-  const lines = [`Complete payment within ${r.deadlineHours}h to confirm this order.`]
-  // Crypto transfers (BTC, USDT) carry no reference/memo field, so that line would be
-  // an instruction the customer cannot follow — methods opt out with noReference.
-  if (!(method && method.noReference)) lines.push(`Use your order number — ${ref} — as the payment reference.`)
-  if (method && method.instantRailNote) lines.push(method.instantRailNote)
-  if (r.dispatchLine) lines.push(r.dispatchLine)
-  const wa = r.channels.whatsapp
-  lines.push(
-    `Once paid, send a screenshot of the completed payment to ${r.channels.email}${wa ? ` or WhatsApp ${wa}` : ''} for confirmation.`,
-  )
+  const lines = [`Please complete payment within ${r.deadlineHours} hours to confirm your order.`]
+  // Crypto transfers carry no reference/memo field, so that line would be an
+  // instruction the customer cannot follow — methods opt out with noReference.
+  if (!method.noReference) lines.push(`If there is a note or reference box, add your order number: ${order.orderNumber}.`)
+  lines.push(isFreightOrder(order) ? r.freightDispatchLine : r.dispatchLine)
   return lines
 }
 
-export function paymentTermsHtml(ref, methodId) {
-  const items = paymentTermsLines(ref, methodId)
-    .map((l) => `<li style="margin:0 0 8px;font:400 13px/1.6 -apple-system,Segoe UI,Arial,sans-serif;color:#4B4F56">${escapeHtml(l)}</li>`)
-    .join('')
-  return `<div style="margin:18px 0 6px;padding-top:16px;border-top:1px solid #EAE3DC"><div style="margin:0 0 8px;font:700 11px/1.4 -apple-system,Segoe UI,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#6F665F">Before you pay</div><ul style="margin:0;padding-left:18px">${items}</ul></div>`
+// ── Payment-detail fields ───────────────────────────────────────────────────
+// Trim, drop blanks, cap lengths. Shared by the composer preview and the send
+// route so what is previewed is exactly what is sent.
+export function cleanFields(fields) {
+  return (Array.isArray(fields) ? fields : [])
+    .map((f) => ({
+      label: String(f?.label || '').trim().slice(0, 80) || 'Payment details',
+      value: String(f?.value || '').trim().slice(0, 300),
+    }))
+    .filter((f) => f.value)
+    .slice(0, 20)
+}
+
+// Wallet rows for a crypto reply. Addresses only ever come from CRYPTO_WALLETS.
+export function walletFields(ids) {
+  return CRYPTO_WALLETS.filter((w) => !ids || ids.includes(w.id)).map((w) => ({ label: w.label, value: w.address }))
+}
+
+export function isConfigWalletField(f) {
+  return CRYPTO_WALLETS.some((w) => w.address === f.value && w.label === f.label)
 }
 
 // Public, no-auth customer pages. The order number is the access token.
@@ -60,11 +130,9 @@ export function confirmPaymentUrl(ref) {
   return `https://${SITE.domain}/order/confirm-payment/?id=${encodeURIComponent(ref)}`
 }
 
-// ── Payment-detail parsing ──────────────────────────────────────────────────
-// The admin pastes ONE blob of real payment info (bank wire, wallet, Zelle,
-// link). Mail/WhatsApp copy often collapses it to a single line, so we split it
-// into individually-labelled {label, value} fields. Used by the email, the
-// WhatsApp message and the composer preview so all three always match.
+// ── Pasted-block parsing ────────────────────────────────────────────────────
+// The admin can paste ONE blob of payment info. Mail/WhatsApp copy often
+// collapses it to a single line, so we split it into {label, value} fields.
 //
 // Known label vocabulary, longest first so "Beneficiary name & address" wins
 // over "Beneficiary". Anything not matched falls back to "Label: value" lines.
@@ -73,6 +141,7 @@ const KNOWN_LABELS = [
   ['beneficiary\\s*name', 'Beneficiary name'],
   ['beneficiary\\s*address', 'Beneficiary address'],
   ['beneficiary', 'Beneficiary'],
+  ['recipient\\s*name', 'Recipient name'],
   ['account\\s*holder(?:\\s*name)?', 'Account holder'],
   ['account\\s*name', 'Account name'],
   ['account\\s*(?:number|no\\.?|#)', 'Account number'],
@@ -93,7 +162,10 @@ const KNOWN_LABELS = [
   ['wallet\\s*address', 'Wallet address'],
   ['network', 'Network'],
   ['memo', 'Memo'],
-  ['zelle\\s*(?:email|phone|number)', 'Zelle'],
+  ['zelle\\s*(?:email|phone|number)', 'Zelle email or phone'],
+  ['apple\\s*pay\\s*(?:email|phone|number)', 'Apple Pay number or email'],
+  ['cash\\s*tag', '$Cashtag'],
+  ['chime\\s*sign', 'Chime $ChimeSign'],
   ['payment\\s*link', 'Payment link'],
   ['reference', 'Reference'],
 ]
@@ -133,6 +205,8 @@ export function parsePaymentDetail(raw) {
       const value = clean(text.slice(h.end, i + 1 < hits.length ? hits[i + 1].start : undefined))
       if (value) fields.push({ label: h.label, value })
     })
+    const lead = clean(text.slice(0, hits[0].start))
+    if (lead) fields.unshift({ label: 'Payment details', value: lead })
     if (fields.length >= 2) return fields
   }
 
@@ -143,7 +217,7 @@ export function parsePaymentDetail(raw) {
     const c = /^([^:]{2,40}):\s*(.+)$/.exec(line)
     if (c && !/^https?$/i.test(c[1])) {
       fields.push({ label: canonicalLabel(c[1]), value: clean(c[2]) })
-    } else if (fields.length && fields.length > 0 && fields[fields.length - 1].cont) {
+    } else if (fields.length && fields[fields.length - 1].cont) {
       fields[fields.length - 1].value += ` ${clean(line)}`
     } else {
       n += 1
@@ -153,15 +227,60 @@ export function parsePaymentDetail(raw) {
   return fields.map(({ label, value }) => ({ label, value }))
 }
 
-// Plain-text rendering of the parsed fields: "Label: value" per line.
-export function paymentDetailText(raw) {
-  const fields = parsePaymentDetail(raw)
-  if (fields.length === 0) return ''
-  if (fields.length === 1 && fields[0].label === 'Payment details') return fields[0].value
-  return fields.map((f) => `${f.label}: ${f.value}`).join('\n')
+// ── "Paste details" tab ─────────────────────────────────────────────────────
+// Turns whatever was pasted into labelled rows, line by line, never dropping
+// text. Unlabelled lines are named only when their shape is unmistakable;
+// otherwise they come back as "Detail n" for the admin to name before sending.
+const LONE_LABEL = new RegExp(`^(?:${KNOWN_LABELS.map(([p]) => p).join('|')})\\s*:?$`, 'i')
+const LEADING_LABEL = new RegExp(`^(${KNOWN_LABELS.map(([p]) => p).join('|')})(?![A-Za-z])\\s*[:\\-–=]?\\s+(.+)$`, 'i')
+const UNNAMED = /^(Payment details|Detail \d+)$/
+
+function guessLabel(value, method, used) {
+  const free = (l) => (l && !used.has(l.toLowerCase()) ? l : null)
+  const labels = method.fields.map((f) => f.label)
+  const contact = /email|phone/i.test(labels[0] || '') ? labels[0] : null
+  if (/^https?:\/\//i.test(value)) return free('Payment link')
+  if (/^\$[A-Za-z][\w-]*$/.test(value)) return free(labels.find((l) => /\$/.test(l)))
+  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) || /^\+?1?[\s.-]?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}$/.test(value)) return free(contact)
+  if (/^[A-Z][A-Za-z.'-]*,?( (&|[A-Z][A-Za-z.'-]*,?)){1,5}$/.test(value)) {
+    if (/\b(bank|credit union)\b/i.test(value)) return free(labels.find((l) => l === 'Bank name'))
+    return free(labels.find((l) => /^(recipient|beneficiary) name$/i.test(l)))
+  }
+  return null
 }
 
-// opening + admin's pasted variable detail (parsed to one field per line) + closing.
-export function instructionsParts(opening, detail, closing) {
-  return [opening, paymentDetailText(detail), closing].filter(Boolean).join('\n\n')
+export function parsePastedDetails(raw, methodId) {
+  const method = findMethod(methodId)
+  const lines = String(raw || '').replace(/\r/g, '').split('\n').map((l) => l.trim()).filter(Boolean)
+  const found = []
+  for (let i = 0; i < lines.length; i += 1) {
+    const line = lines[i]
+    // A label on its own line, with the value underneath (common in bank apps).
+    if (LONE_LABEL.test(line) && lines[i + 1] && !LONE_LABEL.test(lines[i + 1])) {
+      found.push({ label: canonicalLabel(line.replace(/\s*:$/, '')), value: clean(lines[i + 1]) })
+      i += 1
+      continue
+    }
+    let parts = parsePaymentDetail(line)
+    if (parts.length === 1 && parts[0].label === 'Payment details') {
+      const lead = LEADING_LABEL.exec(line)
+      if (lead) parts = [{ label: canonicalLabel(lead[1]), value: clean(lead[2]) }]
+    }
+    found.push(...parts)
+  }
+  const used = new Set(found.filter((f) => !UNNAMED.test(f.label)).map((f) => f.label.toLowerCase()))
+  const named = found.map((f) => {
+    if (!UNNAMED.test(f.label)) return f
+    const guess = guessLabel(f.value, method, used)
+    if (guess) used.add(guess.toLowerCase())
+    return { label: guess || '', value: f.value }
+  })
+  const unknown = named.filter((f) => !f.label).length
+  let n = 0
+  return named.map((f) => {
+    if (f.label) return f
+    n += 1
+    return { label: unknown === 1 ? 'Payment details' : `Detail ${n}`, value: f.value }
+  }).filter((f) => f.value)
 }
+

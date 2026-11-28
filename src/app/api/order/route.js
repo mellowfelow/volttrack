@@ -6,9 +6,9 @@ import { SITE, FORMS } from '@/config/site'
 import { saveOrder, generateOrderNumber } from '@/lib/orderStore'
 import { sendMail } from '@/lib/mailer'
 import { buildEmailHtml } from '@/lib/emailTemplate'
-import { money } from '@/lib/order'
+import { money, firstName, matchMethod, isPayIn4, isFreightOrder } from '@/lib/order'
 import { isCryptoMethod, cryptoPaymentFields, cryptoPaymentDetails } from '@/lib/cryptoPayment'
-import { paymentDetailsEmail } from '@/lib/paymentEmail'
+import { paymentDetailsEmail, orderReceivedEmail } from '@/lib/customerEmails'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -53,7 +53,9 @@ export async function POST(req) {
   const cryptoOrder = isCryptoMethod(data.payment_choice)
   const payIn4 = data.payment_plan_choice
     ? data.payment_plan_choice === 'pay-in-4'
-    : /pay in 4/i.test(data.payment_plan || '')
+    : isPayIn4({ paymentPlan: data.payment_plan })
+  // The exact method the customer picked — the reply composer preselects it.
+  const chosen = matchMethod(data.payment_choice) || matchMethod(data.payment_method)
   const dueNowRaw = Number(data.amount_due_now_usd) || (payIn4 ? Math.round(amountDue / 4) : amountDue)
   const dueNow = amountDue > 0 ? Math.min(Math.max(dueNowRaw, 0), amountDue) : dueNowRaw
   const cryptoDetails = cryptoOrder ? cryptoPaymentDetails(dueNow, payIn4, money) : null
@@ -67,12 +69,16 @@ export async function POST(req) {
     items,
     subtotal,
     amountDue,
-    paymentMethod: data.payment_method || '',
+    paymentMethod: chosen ? chosen.label : data.payment_method || '',
+    paymentMethodId: chosen ? chosen.id : '',
     paymentPlan: data.payment_plan || '',
     notes: data.notes || '',
     channel: 'email',
-    ...(cryptoOrder ? { paymentChoice: 'crypto', amountDueNow: dueNow, status: 'payment-sent', paymentDetails: cryptoDetails } : {}),
+    freight: data.has_freight === 'yes',
+    ...(payIn4 || cryptoOrder ? { amountDueNow: dueNow } : {}),
+    ...(cryptoOrder ? { paymentChoice: 'crypto', status: 'payment-sent', paymentDetails: cryptoDetails } : {}),
   }
+  order.freight = isFreightOrder(order)
   try { await saveOrder(order); console.log('[order] saved:', orderNumber) } catch (e) { console.error('[order] save failed:', e && e.message) }
 
   const itemRows = items.map((i) => ({ label: `${i.quantity} × ${i.name}`, value: i.price || '' }))
@@ -96,7 +102,9 @@ export async function POST(req) {
       { label: 'Subtotal', value: money(subtotal) },
       { label: 'Payment method', value: order.paymentMethod || '—' },
       ...(order.paymentPlan ? [{ label: 'Payment plan', value: order.paymentPlan }] : []),
-      ...(cryptoOrder ? [{ label: 'Due now (crypto)', value: money(dueNow) }] : []),
+      ...(payIn4 || cryptoOrder ? [{ label: 'Due now', value: money(dueNow) }] : []),
+      ...(order.freight ? [{ label: 'Freight item', value: 'Yes — quote delivery before payment' }] : []),
+      ...(order.notes ? [{ label: 'Customer notes', heading: true }, { label: 'Notes', value: order.notes, block: true }] : []),
       { label: 'Amount due', value: money(amountDue), highlight: true },
     ],
     cta: { label: 'Reply in Dashboard →', url: dash },
@@ -122,37 +130,18 @@ export async function POST(req) {
       opening: cryptoDetails.opening,
       closing: cryptoDetails.closing,
       dueNow,
-      itemRows,
-      title: 'Order received — pay now',
-      intro: `Thanks, ${order.customerName || 'there'} — we've received your order. Pay with the crypto details below, then upload your payment confirmation and we'll verify it and arrange dispatch.`,
-      subject: `Order received — pay now — ${orderNumber} — ${money(dueNow)} — ${SITE.name}`,
+      title: 'Order received — pay with crypto',
+      intro: `Hi ${firstName(order.customerName)},\n\nThank you for your order — we've received it safely. You can pay with the crypto details below, then upload your screenshot and we'll verify it and arrange dispatch.`,
+      subject: `Your order ${orderNumber} — crypto payment details`,
     })
     try {
-      const custResult = await sendMail({ to: order.customerEmail, subject: mail.subject, html: mail.html, text: mail.text })
+      const custResult = await sendMail({ to: order.customerEmail, subject: mail.subject, html: mail.html, text: mail.text, replyTo: adminEmail })
       console.log('[order] customer crypto mail:', JSON.stringify(custResult))
     } catch (e) { console.error('[order] customer crypto mail failed:', e && e.message) }
   } else if (order.customerEmail) {
-    const custHtml = buildEmailHtml({
-      title: "We've received your order",
-      refBadge: orderNumber,
-      intro: `Thanks, ${order.customerName || 'there'} — this confirms we've received your order. Keep this email as your reference. You'll receive a second email shortly with payment details; once that's confirmed we'll finalise your order for dispatch.`,
-      rows: [
-        { label: 'Items', heading: true },
-        ...itemRows,
-        { label: 'Summary', heading: true },
-        { label: 'Subtotal', value: money(subtotal) },
-        { label: 'Amount due', value: money(amountDue), highlight: true },
-      ],
-      secondaryCta: { label: 'Contact Us', url: `https://${SITE.domain}/contact/` },
-      footer: SITE.reply.dispatchLine,
-    })
+    const mail = orderReceivedEmail(order)
     try {
-      const custResult = await sendMail({
-        to: order.customerEmail,
-        subject: `Order received — ${orderNumber} — ${money(amountDue)} — ${SITE.name}`,
-        html: custHtml,
-        text: `Thanks ${order.customerName}. We've received order ${orderNumber} (${money(amountDue)}). You'll receive a payment-details email shortly.`,
-      })
+      const custResult = await sendMail({ to: order.customerEmail, subject: mail.subject, html: mail.html, text: mail.text, replyTo: adminEmail })
       console.log('[order] customer mail:', JSON.stringify(custResult))
     } catch (e) { console.error('[order] customer mail failed:', e && e.message) }
   }

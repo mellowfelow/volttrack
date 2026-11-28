@@ -29,6 +29,19 @@ The domain lives ONLY in `SITE.domain`. To connect/change a domain: edit that on
 Removing or merging a page? Add a 301 to `REDIRECTS` in `src/config/site.js` (generated into
 `vercel.json` by the same script) — never leave a dead URL that used to be indexed.
 
+## Payments + reply portal (rebuilt 2026-11-28)
+`PAYMENT_METHODS` in `site.js` is the ONLY list of payment methods — checkout, the admin composer, every
+email, the customer pay page and site copy (`paymentMethodSentence()`) read it. Add/remove a method there
+only; each enabled one needs `hint`, `opening`, `closing` and `fields` (crosscheck enforces this). Never
+let an unknown method fall back to a real one (`OTHER_METHOD` covers it). Pay-in-4 orders request the first
+instalment (`orderDueNow`). Freight orders never get the free-shipping line (`isFreightOrder`).
+All customer emails are pure builders in `src/lib/customerEmails.js`; the admin previews render the same
+builder the API sends — keep every editable value an argument of both. The preview is docked BELOW
+the editor on every screen size (client request) and the composer has a "Paste details" tab
+(`parsePastedDetails` — must never drop pasted text). The global `overflow-x:hidden` on `body` breaks
+`position:sticky`, so `admin.css` overrides it for the portal. Order statuses:
+`pending → payment-sent → payment-confirmed (screenshot) → verified`.
+
 ## Electric quads (added 2026-11-11)
 `src/config/quads-data.js` holds the quad categories/brands/products (hub `electric-quad-bikes` + `adult-electric-quads`
 + `kids-electric-quads`). Quads carry `vehicle:'quad'` + `freight:true`: heavy freight items — never show the free-shipping

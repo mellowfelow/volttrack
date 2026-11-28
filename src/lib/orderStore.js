@@ -12,7 +12,7 @@ const INDEX = 'order:index'
 
 // StoredOrder: { orderNumber, customerName, customerEmail?, customerPhone?,
 //   address?, items[{name,quantity,price}], subtotal, amountDue, paymentMethod,
-//   notes?, status:'pending'|'payment-sent'|'payment-confirmed',
+//   paymentMethodId?, paymentPlan?, amountDueNow?, freight?, notes?, status:'pending'|'payment-sent'|'payment-confirmed'|'verified',
 //   channel:'whatsapp'|'email', paymentDetails?, createdAt }
 export async function saveOrder(order) {
   if (!isRedisConfigured()) return false
@@ -49,7 +49,8 @@ export async function savePaymentDetails(ref, paymentDetails) {
 export async function markOrderSent(ref) {
   const order = await getOrder(ref)
   if (!order) return false
-  if (order.status !== 'payment-confirmed') order.status = 'payment-sent'
+  if (order.status !== 'payment-confirmed' && order.status !== 'verified') order.status = 'payment-sent'
+  order.paymentSentAt = new Date().toISOString()
   await set(KEY(ref), order)
   return true
 }
@@ -57,8 +58,20 @@ export async function markOrderSent(ref) {
 export async function markPaymentConfirmed(ref) {
   const order = await getOrder(ref)
   if (!order) return false
-  order.status = 'payment-confirmed'
+  if (order.status !== 'verified') order.status = 'payment-confirmed'
   order.paymentConfirmedAt = new Date().toISOString()
+  await set(KEY(ref), order)
+  return true
+}
+
+// The shop checked the money arrived. `emailed` records whether the customer was told.
+export async function markPaymentVerified(ref, { amount, emailed }) {
+  const order = await getOrder(ref)
+  if (!order) return false
+  order.status = 'verified'
+  order.verifiedAt = new Date().toISOString()
+  order.verifiedAmount = amount
+  if (emailed) order.receiptSentAt = order.verifiedAt
   await set(KEY(ref), order)
   return true
 }

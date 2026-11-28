@@ -7,6 +7,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const root = resolve(__dirname, '..')
 const cfg = await import(pathToFileURL(resolve(root, 'src/config/site.js')).href)
+// Mirrors checkout exactly: disabled methods are never advertised to agents.
+const PAYMENT_IDS = cfg.PAYMENT_METHODS.filter((m) => !m.disabled).flatMap((m) => (m.crypto ? ['crypto-BTC', 'crypto-USDT'] : [m.id]))
 const { SITE, FORMS, CHAT, CATEGORIES, PRODUCTS, BRANDS, REDIRECTS } = cfg
 // Leading space included so the CSP never repeats 'self' when no extra origin is needed.
 const FORMS_CONNECT = FORMS.provider === 'web3forms' ? ' https://api.web3forms.com' : ''
@@ -257,7 +259,7 @@ const serverCard = {
     ],
     commerce: {
       ordering: 'human-assisted via contact page',
-      payment: ['crypto-BTC', 'crypto-USDT', 'bank-transfer', 'credit-card'],
+      payment: PAYMENT_IDS,
       currency: SITE.currency,
       minimumOrder: SITE.minOrder,
       freeShipping: SITE.freeShippingText,
@@ -335,7 +337,7 @@ j('.well-known/acp.json', {
   capabilities: {
     services: ['product-catalog', 'brands', 'guides', 'blog', 'faq'],
     ordering: 'human-assisted',
-    payment_methods: ['crypto-BTC', 'crypto-USDT', 'bank-transfer', 'credit-card'],
+    payment_methods: PAYMENT_IDS,
     currency: SITE.currency,
     minimum_order_usd: SITE.minOrder,
   },
@@ -374,7 +376,7 @@ j('.well-known/ucp', {
   },
   currency: SITE.currency,
   minimum_order_usd: SITE.minOrder,
-  payment_methods: ['crypto-BTC', 'crypto-USDT', 'bank-transfer', 'credit-card'],
+  payment_methods: PAYMENT_IDS,
   legal: {
     age_restriction: AGE,
     product_type: 'Electric dirt bikes (off-road / OHV)',

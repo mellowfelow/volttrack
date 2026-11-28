@@ -3,6 +3,8 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { SITE } from '@/config/site'
 import CryptoPaymentPanel from '@/components/CryptoPaymentPanel'
+import OrderProgress from '@/components/OrderProgress'
+import '@/app/order/order.css'
 
 const ORDER_KEY = 'vt-last-order'
 
@@ -50,11 +52,21 @@ export default function OrderThankYou() {
           </p>
         ) : (
           <p className="lead">
-            Thanks — we&rsquo;ve got your order. We&rsquo;ll confirm stock, shipping and payment
-            details by email shortly.
+            Thank you — your order is safely with us, and there&rsquo;s nothing to pay just yet.
           </p>
         )}
         <p className="form-note">Order reference: <strong>{order.orderNumber}</strong></p>
+      </div>
+      <div className="container next-steps">
+        <OrderProgress stage={1} />
+        {order.crypto ? null : (
+          <ol>
+            <li><strong>We check your order.</strong> {order.freight ? 'We confirm stock and quote freight delivery before you pay.' : 'We confirm stock and final pricing.'}</li>
+            <li><strong>We email your {order.paymentMethod} details.</strong> Look for a message from {SITE.name} (check spam too).</li>
+            <li><strong>You pay and upload a screenshot.</strong> There&rsquo;s a one-tap button in that email.</li>
+            <li><strong>We arrange dispatch</strong> once your payment clears.</li>
+          </ol>
+        )}
       </div>
       {order.crypto ? (
         <div className="container" style={{ margin: '8px auto 24px' }}>

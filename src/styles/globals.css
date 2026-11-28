@@ -1027,3 +1027,8 @@ th,td{border:1px solid var(--line);padding:10px;text-align:left}
 .cx-note{font-size:.82rem;color:var(--muted);margin:8px 0 0}
 .cx-warn{font-size:.82rem;margin:16px 0 0;padding:10px 12px;border-radius:var(--radius-sm);background:#fff7ed;border:1px solid #fed7aa;color:#7c2d12}
 .cx-paid{display:flex;align-items:center;justify-content:center;width:100%;margin-top:16px;min-height:48px;text-decoration:none}
+.pay-option-hint{display:block;margin-top:2px;font-size:.82rem;font-weight:400;color:var(--muted)}
+.next-steps{max-width:560px;margin:8px auto 20px}
+.next-steps ol{margin:0;padding:18px 20px 8px 38px;background:#f8fafc;border:1px solid var(--line);border-radius:16px}
+.next-steps li{margin-bottom:10px;color:var(--muted)}
+.next-steps li strong{color:var(--ink)}

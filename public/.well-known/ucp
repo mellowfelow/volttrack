@@ -45,7 +45,10 @@
     "crypto-BTC",
     "crypto-USDT",
     "bank-transfer",
-    "credit-card"
+    "apple-pay",
+    "cashapp",
+    "chime",
+    "zelle"
   ],
   "legal": {
     "age_restriction": "None (off-road vehicles; local OHV / street-legal rules apply)",

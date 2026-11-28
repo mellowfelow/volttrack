@@ -1,84 +1,76 @@
 'use client'
-import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useParams, useRouter } from 'next/navigation'
-import { useAdminContextPasscode } from '@/components/admin/AdminPasscodeContext'
 import { EnquiryStatusBadge } from '@/components/admin/StatusBadge'
 import { ArrowLeftIcon } from '@/components/admin/icons'
+import { useRecord } from '@/components/admin/useRecord'
+import { longDate } from '@/components/admin/Rows'
 
-const labelStyle = { fontSize: 12, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em', color: '#888', marginBottom: 8 }
+const titleCase = (s) => String(s).replace(/[_-]+/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
 
 export default function EnquiryDetailPage() {
-  const passcode = useAdminContextPasscode()
   const { id } = useParams()
   const router = useRouter()
-  const [enquiry, setEnquiry] = useState(null)
-  const [loading, setLoading] = useState(true)
-
-  useEffect(() => {
-    if (!passcode || !id) { setLoading(false); return }
-    fetch(`/api/admin/enquiries/${encodeURIComponent(id)}`, { headers: { 'X-Admin-Passcode': passcode } })
-      .then((r) => r.json())
-      .then((d) => setEnquiry(d.enquiry || null))
-      .catch(() => {})
-      .finally(() => setLoading(false))
-  }, [passcode, id])
+  const { data: enquiry, loading, failed, passcode } = useRecord(id ? `/api/admin/enquiries/${encodeURIComponent(id)}` : '', 'enquiry')
 
   async function handleDelete() {
-    if (!confirm(`Delete enquiry ${id}? This cannot be undone.`)) return
-    await fetch(`/api/admin/enquiries/${encodeURIComponent(id)}`, { method: 'DELETE', headers: { 'X-Admin-Passcode': passcode } })
-    router.push('/admin/enquiries/')
+    if (!window.confirm('Delete this enquiry? This cannot be undone.')) return
+    const res = await fetch(`/api/admin/enquiries/${encodeURIComponent(id)}`, { method: 'DELETE', headers: { 'X-Admin-Passcode': passcode } })
+    if (res.ok) router.push('/admin/enquiries/')
   }
 
-  if (loading) return <p style={{ padding: 24, color: '#888' }}>Loading enquiry…</p>
-  if (!enquiry) return (
-    <div className="empty-state">
-      <p>Enquiry not found.</p>
-      <Link href="/admin/enquiries/" className="btn-sm" style={{ marginTop: 12, display: 'inline-block' }}>Back to enquiries</Link>
-    </div>
-  )
+  if (loading) return <p className="loading">Loading enquiry…</p>
+  if (!enquiry) {
+    return (
+      <div className="empty-state">
+        <p>{failed ? 'Couldn’t load the enquiry — refresh and try again.' : 'Enquiry not found.'}</p>
+        <Link href="/admin/enquiries/" className="btn-sm">Back to enquiries</Link>
+      </div>
+    )
+  }
 
-  const created = enquiry.createdAt ? new Date(enquiry.createdAt) : null
+  const meta = Object.entries(enquiry.meta || {})
 
   return (
-    <div style={{ maxWidth: 720 }}>
+    <div className="narrow">
       <Link href="/admin/enquiries/" className="back-link"><ArrowLeftIcon /> All enquiries</Link>
-
-      <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 12, marginBottom: 24, flexWrap: 'wrap' }}>
+      <div className="detail-header split">
         <div>
-          <h1 className="admin-page-title" style={{ marginBottom: 4 }}>Enquiry {enquiry.id}</h1>
-          <p className="detail-meta">
-            {created ? created.toLocaleDateString('en-US', { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—'}
-            {' · '}
-            <EnquiryStatusBadge status={enquiry.status} />
-          </p>
+          <h1>{enquiry.name || 'Website visitor'}</h1>
+          <p className="detail-meta"><span className="cap">{enquiry.type}</span> · {longDate(enquiry.createdAt)} <EnquiryStatusBadge status={enquiry.status} /></p>
         </div>
-        <button onClick={handleDelete} className="btn-danger" style={{ fontSize: 14 }}>Delete enquiry</button>
+        <button type="button" onClick={handleDelete} className="btn-danger">Delete enquiry</button>
       </div>
 
-      <div className="detail-grid">
-        <div className="detail-card">
-          <div style={labelStyle}>Contact</div>
-          <div style={{ fontWeight: 600, marginBottom: 4 }}>{enquiry.name}</div>
-          <div style={{ marginBottom: 4 }}>{enquiry.email}</div>
-          {enquiry.phone ? <div>{enquiry.phone}</div> : null}
-        </div>
-        <div className="detail-card">
-          <div style={labelStyle}>Details</div>
-          <div style={{ fontWeight: 600, marginBottom: 4 }}>{enquiry.type || 'General'}</div>
-          {enquiry.subject ? <div style={{ color: '#666' }}>{enquiry.subject}</div> : null}
-        </div>
-      </div>
-
-      <h2 className="section-title">Message</h2>
-      <div className="detail-card">{enquiry.message}</div>
-
-      <div className="action-row" style={{ marginTop: 24, gap: 12, flexWrap: 'wrap' }}>
+      <div className="next-actions">
         <Link href={`/admin/reply-enquiry/?id=${encodeURIComponent(enquiry.id)}`} className="btn-primary">
           {enquiry.status === 'replied' ? 'Send another reply' : 'Reply'}
         </Link>
-        <Link href="/admin/enquiries/" className="btn-sm">Back to enquiries</Link>
       </div>
+
+      <section className="panel">
+        <h2>Message</h2>
+        <p className="quoted">{enquiry.message || 'No message text.'}</p>
+      </section>
+
+      <section className="panel">
+        <h2>Contact</h2>
+        <p>{enquiry.email || 'No email'}</p>
+        {enquiry.phone ? <p><a href={`tel:${enquiry.phone}`}>{enquiry.phone}</a></p> : null}
+        {meta.map(([k, v]) => <p key={k} className="muted"><strong>{titleCase(k)}:</strong> {String(v)}</p>)}
+      </section>
+
+      {(enquiry.replies || []).length ? (
+        <section className="panel">
+          <h2>Your replies</h2>
+          {[...enquiry.replies].reverse().map((r, i) => (
+            <div key={i} className="past-reply">
+              <p className="muted">{longDate(r.sentAt)} · {r.subject}</p>
+              <p className="pre">{r.message}</p>
+            </div>
+          ))}
+        </section>
+      ) : null}
     </div>
   )
 }

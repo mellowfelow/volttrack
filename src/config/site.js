@@ -16,6 +16,105 @@ export { CATEGORY_CONTENT }
 import { GUIDES_EXTRA } from './guides-extra.js'
 import { QUAD_CATEGORIES, QUAD_BRANDS, QUAD_PRODUCTS } from './quads-data.js'
 
+// Funds sent on the wrong network are unrecoverable, so this line travels with
+// every place the wallet addresses are shown.
+export const CRYPTO_NETWORK_WARNING =
+  'Send each coin only to its own address and on its own network — Bitcoin to the Bitcoin address, USDT only on the network named on the address you use. Funds sent to the wrong network are lost.'
+
+// ----------------------------------------------------------------------------
+// PAYMENT_METHODS — the ONE list of payment methods. Checkout, the admin reply
+// composer, every payment email, the customer pay page and the site copy all read
+// it, so a customer can never pick a method the portal can't reply with.
+//   opening/closing  default customer wording ({amount} {ref} {method} tokens)
+//   fields           the blanks the admin fills in when sending payment details
+//   hint             one line shown under the option at checkout
+//   disabled         shown at checkout as unavailable; never offered in replies
+// ----------------------------------------------------------------------------
+export const PAYMENT_METHODS = [
+  {
+    id: 'crypto',
+    label: 'Crypto (BTC / USDT)',
+    crypto: true,
+    noReference: true, // BTC/USDT transfers have no memo field for an order reference
+    hint: 'Wallet addresses and QR codes appear as soon as you place your order.',
+    opening: 'Please send {amount} in Bitcoin or USDT to the matching wallet below. Choose one coin.',
+    closing: `${CRYPTO_NETWORK_WARNING} Once sent, upload a screenshot (or the transaction hash) so we can verify the payment and dispatch your order.`,
+    fields: [], // filled from CRYPTO_WALLETS — never typed by hand
+  },
+  {
+    id: 'bank-transfer',
+    label: 'Bank / Wire Transfer',
+    hint: 'We email our bank details after confirming your order.',
+    opening: 'You can send {amount} by bank or wire transfer using the details below.',
+    closing: 'Once the transfer is on its way, just upload a screenshot or receipt so we can look out for it.',
+    fields: [
+      { label: 'Beneficiary name', required: true },
+      { label: 'Bank name', required: true },
+      { label: 'Account number', required: true },
+      { label: 'Routing number', required: true },
+      { label: 'SWIFT code' },
+      { label: 'Bank address' },
+    ],
+  },
+  {
+    id: 'apple-pay',
+    label: 'Apple Pay',
+    hint: 'We email you where to send your Apple Pay payment.',
+    opening: 'You can send {amount} with Apple Pay using the details below.',
+    closing: 'After sending, upload a screenshot of the completed Apple Pay payment so we can match it to your order.',
+    fields: [
+      { label: 'Apple Pay number or email', required: true },
+      { label: 'Recipient name', required: true },
+    ],
+  },
+  {
+    id: 'credit-card',
+    label: 'Credit Card (coming soon)',
+    disabled: true,
+  },
+  {
+    id: 'cashapp',
+    label: 'Cash App',
+    hint: 'We email you our $Cashtag after confirming your order.',
+    opening: 'You can send {amount} with Cash App to the $Cashtag below.',
+    closing: 'After sending, upload a screenshot of the completed payment so we can match it to your order.',
+    fields: [
+      { label: '$Cashtag', required: true },
+      { label: 'Recipient name', required: true },
+    ],
+  },
+  {
+    id: 'chime',
+    label: 'Chime',
+    hint: 'We email you our Chime details after confirming your order.',
+    opening: 'You can send {amount} with Chime using the details below.',
+    closing: 'After sending, upload a screenshot of the completed payment so we can match it to your order.',
+    fields: [
+      { label: 'Chime $ChimeSign, email or phone', required: true },
+      { label: 'Recipient name', required: true },
+    ],
+  },
+  {
+    id: 'zelle',
+    label: 'Zelle',
+    hint: 'We email you our Zelle details after confirming your order.',
+    opening: 'You can send {amount} with Zelle to the details below.',
+    closing: 'If your bank lets you add a memo, use your order number. Then upload a screenshot so we can match your payment.',
+    fields: [
+      { label: 'Zelle email or phone', required: true },
+      { label: 'Recipient name', required: true },
+    ],
+  },
+]
+
+// "bank / wire transfer, Apple Pay, … or cryptocurrency" — for site copy, so the
+// FAQ and finance wording can never advertise a method checkout doesn't offer.
+export function paymentMethodSentence(joiner = 'and', cryptoText = 'cryptocurrency (Bitcoin BTC and Tether USDT)') {
+  const names = PAYMENT_METHODS.filter((m) => !m.disabled && !m.crypto)
+    .map((m) => (m.id === 'bank-transfer' ? 'bank / wire transfer' : m.label))
+  return `${names.join(', ')} ${joiner} ${cryptoText}`
+}
+
 export const SITE = {
   // Canonical host = what Vercel serves (apex 308→www). Keeps canonicals,
   // sitemap and robots aligned with the served URL so Search Console indexes cleanly.
@@ -32,7 +131,7 @@ export const SITE = {
   // Date the catalog / page copy last genuinely changed. Feeds sitemap <lastmod> for
   // pages with no date of their own. Bump it (YYYY-MM-DD) whenever products, prices or
   // page copy change — never set it to the build date, or Google learns to ignore lastmod.
-  catalogUpdated: '2026-11-12',
+  catalogUpdated: '2026-11-28',
   foundingLocation: 'United States',
   region: 'United States',
   areaServed: 'US (Lower 48 states)',
@@ -61,11 +160,12 @@ export const SITE = {
   //    order/enquiry storage and all transactional emails). Everything brand/
   //    payment specific lives here so the plumbing stays generic. ──
   reply: {
-    brand: { primary: '#1d4ed8', headerDark: '#0f172a' }, // primary = accent (AA on white); headerDark = email header band
+    brand: { primary: '#1d4ed8', soft: '#eef4ff', softLine: '#dbe6fb' }, // primary = accent (AA on white); soft = email header + panels
     currency: { code: 'USD', symbol: '$' },
     orderPrefix: 'VT', // order refs → VT-XXXXXX
     headerTagline: "America's Electric Dirt Bike Experts",
-    dispatchLine: 'Free US shipping to the Lower 48, dispatched by insured freight once payment clears.',
+    dispatchLine: 'Free US shipping to the Lower 48. We arrange dispatch once your payment clears.',
+    freightDispatchLine: 'Your order includes a freight item, so delivery is quoted before you pay. We arrange dispatch once your payment clears.',
     bizNumber: null, // no public business number displayed
     channels: {
       email: 'info@volttrackhub.com',
@@ -73,46 +173,9 @@ export const SITE = {
       whatsappCountryCode: '1',
     },
     deadlineHours: 48,
-    // Payment-method registry — data, not code. `opening`/`closing` accept {amount} {ref} tokens.
-    paymentMethods: [
-      {
-        id: 'bank-transfer',
-        label: 'Bank / Wire Transfer',
-        opening: 'Please send {amount} by bank / wire transfer using the details below.',
-        closing: 'Once the transfer is sent, reply with a screenshot so we can confirm and dispatch your order.',
-      },
-      {
-        id: 'crypto',
-        label: 'Crypto (BTC / USDT)',
-        opening: 'Please send the crypto-discounted total of {amount} to the wallet below.',
-        closing: 'Send the transaction hash or a screenshot once paid and we will confirm straight away.',
-        discount: { percent: 10, label: 'crypto' },
-        noReference: true, // BTC/USDT transfers have no memo field for an order reference
-      },
-      {
-        id: 'zelle',
-        label: 'Zelle',
-        opening: 'Please send {amount} via Zelle to the details below.',
-        closing: 'Use your order number as the memo, then reply with a screenshot to confirm.',
-      },
-      {
-        id: 'cashapp',
-        label: 'Cash App',
-        opening: 'Please send {amount} via Cash App to the $Cashtag below.',
-        closing: 'Reply with a screenshot of the completed payment so we can confirm and dispatch.',
-      },
-    ],
   },
-  // Payment methods offered at checkout. `crypto: true` triggers the crypto discount.
-  paymentMethods: [
-    { id: 'crypto', label: 'Crypto (BTC / USDT)', crypto: true },
-    { id: 'bank-transfer', label: 'Bank / Wire Transfer', crypto: false },
-    { id: 'apple-pay', label: 'Apple Pay', crypto: false },
-    { id: 'credit-card', label: 'Credit Card (coming soon)', crypto: false, disabled: true },
-    { id: 'cashapp', label: 'Cash App', crypto: false },
-    { id: 'chime', label: 'Chime', crypto: false },
-    { id: 'zelle', label: 'Zelle', crypto: false },
-  ],
+  // Payment methods — see PAYMENT_METHODS above. `crypto: true` triggers the crypto discount.
+  paymentMethods: PAYMENT_METHODS,
   // Payment plan (Pay in 4 / financing) is offered on TOP of any payment method.
   paymentPlans: [
     { id: 'full', label: 'Pay in full' },
@@ -2312,7 +2375,7 @@ export const FAQS = [
   },
   {
     q: 'What payment methods do you accept?',
-    a: 'VoltTrack accepts credit card, bank / wire transfer, Apple Pay, Cash App, Chime, Zelle and cryptocurrency (Bitcoin BTC and Tether USDT). Pay-in-4 financing is available on top of any of these payment methods on eligible bikes. Pay with crypto to save 10%.',
+    a: `VoltTrack accepts ${paymentMethodSentence()}. Pay-in-4 financing is available on top of any of these payment methods on eligible bikes. Pay with crypto to save 10%.`,
   },
   {
     q: 'Which electric dirt bike is right for my rider?',

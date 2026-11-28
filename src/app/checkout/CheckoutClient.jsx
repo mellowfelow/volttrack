@@ -38,6 +38,8 @@ export default function CheckoutClient() {
   const dueNow = payIn4 ? installment : t.total
   const selectedPlan = SITE.paymentPlans.find((p) => p.id === plan) || {}
 
+  const hasFreight = items.some((i) => i.freight)
+
   // Line format includes the variant name, e.g.
   // "Stark Varg EX — Alpha (80HP) × 1 — $13,900"
   const orderText = items
@@ -65,6 +67,7 @@ export default function CheckoutClient() {
           total: t.total,
           paymentMethod: selected.label || method,
           paymentPlan: selectedPlan.label || plan,
+          freight: hasFreight,
           installment: payIn4 ? installment : null,
           // Crypto orders pay immediately on the thank-you page (wallets + QR).
           crypto: isCrypto,
@@ -132,6 +135,7 @@ export default function CheckoutClient() {
           <input type="hidden" name="replyto" value="" />
           <input type="hidden" name="order" value={orderText} />
           <input type="hidden" name="payment_method" value={selected.label || method} />
+          <input type="hidden" name="has_freight" value={hasFreight ? 'yes' : ''} />
           <input type="hidden" name="payment_plan" value={selectedPlan.label || plan} />
           <input type="hidden" name="subtotal_usd" value={t.subtotal} />
           <input type="hidden" name="bundle_discount_usd" value={t.bundleDiscount} />
@@ -174,7 +178,10 @@ export default function CheckoutClient() {
                       checked={method === m.id} onChange={() => !m.disabled && setMethod(m.id)}
                       disabled={m.disabled}
                     />
-                    <span>{m.label}{m.crypto ? ` — save ${Math.round(SITE.cryptoDiscount * 100)}%` : ''}</span>
+                    <span>
+                      {m.label}{m.crypto ? ` — save ${Math.round(SITE.cryptoDiscount * 100)}%` : ''}
+                      {method === m.id && m.hint ? <small className="pay-option-hint">{m.hint}</small> : null}
+                    </span>
                   </label>
                 ))}
               </div>
@@ -226,7 +233,7 @@ export default function CheckoutClient() {
                   <span>−{SITE.currencySymbol}{t.bundleDiscount.toLocaleString('en-US')}</span>
                 </div>
               ) : null}
-              <div className="order-row muted"><span>Shipping</span><span>{items.some((i) => i.freight) ? 'Freight quoted before you pay' : SITE.freeShippingText}</span></div>
+              <div className="order-row muted"><span>Shipping</span><span>{hasFreight ? 'Freight quoted before you pay' : SITE.freeShippingText}</span></div>
               {isCrypto ? (
                 <div className="order-row discount">
                   <span>Crypto discount ({Math.round(t.rate * 100)}%)</span>
@@ -249,7 +256,7 @@ export default function CheckoutClient() {
               {error ? <p style={{ color: '#b91c1c', fontWeight: 600 }}>{error}</p> : null}
               <button type="submit" className="btn" style={{ width: '100%' }}>Place order</button>
               <p className="form-note">
-                {SITE.financing}. {isCrypto ? 'Crypto orders show wallet details immediately; we confirm stock and final pricing once your payment is verified' : 'We confirm stock, final pricing and payment details by email'} —
+                {SITE.financing}. {isCrypto ? 'Crypto orders show wallet details immediately; we confirm stock and final pricing once your payment is verified' : `We confirm stock and final pricing, then email your ${selected.label} payment details`} —
                 no card is charged online. Prices are estimates and may change due to import tariffs.
               </p>
             </div>

@@ -4,9 +4,12 @@ import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { SITE } from '@/config/site'
 import CopyField from '@/components/CopyField'
+import OrderProgress from '@/components/OrderProgress'
 import { copyText } from '@/lib/clipboard'
 import { CopyIcon, CheckIcon } from '@/components/admin/icons'
 import { money } from '@/lib/order'
+
+const STAGE = { pending: 1, 'payment-sent': 1, 'payment-confirmed': 2, verified: 3 }
 
 function PaymentDetailsView() {
   const params = useSearchParams()
@@ -15,6 +18,7 @@ function PaymentDetailsView() {
   const [data, setData] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const [waiting, setWaiting] = useState(false)
   const [copiedAll, setCopiedAll] = useState(false)
   const timer = useRef(null)
 
@@ -27,8 +31,12 @@ function PaymentDetailsView() {
     let cancelled = false
     fetch(`/api/order/payment-details/?id=${encodeURIComponent(orderNumber)}`, { cache: 'no-store' })
       .then((r) => r.json())
-      .then((d) => { if (!cancelled) { if (d.ok) setData(d); else setError(d.error || 'Payment details not found.') } })
-      .catch(() => { if (!cancelled) setError('Could not load your payment details — check your connection and try again.') })
+      .then((d) => {
+        if (cancelled) return
+        if (d.ok) setData(d)
+        else { setError(d.error || 'We couldn’t find those payment details.'); setWaiting(!!d.pending) }
+      })
+      .catch(() => { if (!cancelled) setError('We couldn’t load your payment details — please check your connection and try again.') })
       .finally(() => { if (!cancelled) setLoading(false) })
     return () => { cancelled = true }
   }, [orderNumber])
@@ -42,56 +50,98 @@ function PaymentDetailsView() {
   }
 
   const email = SITE.reply.channels.email
-  const fields = data?.paymentDetails?.fields || []
+  const pd = data?.paymentDetails
+  const fields = pd?.fields || []
+  const verified = data?.status === 'verified'
+  const received = data?.status === 'payment-confirmed'
 
   return (
     <div className="pay-shell">
       <div className="pay-card">
-        <span className="pay-brand">{SITE.name}</span>
-        <h1>Payment details</h1>
-
         {loading ? <p className="pay-loading">Loading your payment details…</p> : null}
-        {!loading && error ? <p className="pay-error" role="alert">{error}</p> : null}
+
+        {!loading && error ? (
+          <div className="pay-state">
+            <h1>{waiting ? 'Not quite ready yet' : 'We couldn’t open that link'}</h1>
+            <p role="alert">{error}</p>
+            <a className="pay-btn outline" href={`mailto:${email}`}>Email us</a>
+          </div>
+        ) : null}
 
         {!loading && data ? (
           <>
-            <p className="pay-order">Order <strong>{data.orderNumber}</strong></p>
-            <p className="pay-amount">{money(data.amountDue)}</p>
-
-            {data.status === 'payment-confirmed' ? (
-              <p className="pay-text" style={{ textAlign: 'center', color: '#15803d', fontWeight: 700 }}>
-                We’ve received your payment confirmation — thank you. We’ll verify it and be in touch.
+            <header className="pay-head">
+              <h1>{verified ? 'You’re all paid' : received ? 'Thanks, we’re checking' : 'Your payment details'}</h1>
+              <p>
+                Hi {data.firstName} — {verified
+                  ? 'your payment is verified. Thank you for your order.'
+                  : received
+                    ? 'we have your screenshot and will email you once the payment is verified.'
+                    : `here’s everything you need to pay with ${data.methodLabel}. No rush — take it one step at a time.`}
               </p>
-            ) : null}
+            </header>
 
-            {data.paymentDetails.opening ? <p className="pay-text">{data.paymentDetails.opening}</p> : null}
+            <OrderProgress stage={STAGE[data.status] ?? 1} />
 
-            <div className="pay-fields">
-              {fields.map((f, i) => <CopyField key={`${f.label}-${i}`} label={f.label} value={f.value} />)}
-            </div>
+            {verified ? null : (
+              <>
+                <div className="pay-hero">
+                  <span className="pay-hero-label">{received ? 'Amount' : 'Amount due now'}</span>
+                  <span className="pay-amount">{money(data.amountDue)}</span>
+                  <span className="pay-hero-sub">
+                    Order <strong>{data.orderNumber}</strong>
+                    {data.payIn4 && data.amountDue < data.orderTotal ? ` · first of 4 instalments, order total ${money(data.orderTotal)}` : ''}
+                  </span>
+                </div>
 
-            <button type="button" onClick={copyAll} className="pay-btn outline">
-              {copiedAll ? <><CheckIcon /> Copied all details</> : <><CopyIcon /> Copy all details</>}
-            </button>
+                {pd.note ? (
+                  <div className="pay-message">
+                    <span>A note from the {SITE.name} team</span>
+                    <p>{pd.note}</p>
+                  </div>
+                ) : null}
 
-            {data.paymentDetails.closing ? <p className="pay-text" style={{ marginTop: 16 }}>{data.paymentDetails.closing}</p> : null}
+                {pd.opening ? <p className="pay-text">{pd.opening}</p> : null}
 
-            {data.terms?.length ? (
-              <ul className="pay-text" style={{ paddingLeft: 18, marginBottom: 0 }}>
-                {data.terms.map((t, i) => <li key={i} style={{ marginBottom: 6 }}>{t}</li>)}
-              </ul>
-            ) : null}
+                <section aria-label={`Pay with ${data.methodLabel}`}>
+                  <div className="pay-method">
+                    <h2>Pay with {data.methodLabel}</h2>
+                    <span>Tap a row to copy</span>
+                  </div>
+                  <div className="pay-fields">
+                    {fields.map((f, i) => <CopyField key={`${f.label}-${i}`} label={f.label} value={f.value} />)}
+                  </div>
+                  {fields.length > 1 ? (
+                    <button type="button" onClick={copyAll} className="pay-btn ghost">
+                      {copiedAll ? <><CheckIcon /> Copied all details</> : <><CopyIcon /> Copy all details</>}
+                    </button>
+                  ) : null}
+                </section>
 
-            <div className="pay-actions">
-              <Link href={`/order/confirm-payment/?id=${encodeURIComponent(data.orderNumber)}`} className="pay-btn">
-                I’ve paid — upload confirmation
-              </Link>
-            </div>
+                {pd.closing ? <p className="pay-text spaced">{pd.closing}</p> : null}
+
+                {received ? null : (
+                  <div className="pay-actions">
+                    <Link href={`/order/confirm-payment/?id=${encodeURIComponent(data.orderNumber)}`} className="pay-btn">
+                      I’ve paid — upload my screenshot
+                    </Link>
+                  </div>
+                )}
+
+                {data.terms?.length ? (
+                  <div className="pay-info">
+                    <h3>Good to know</h3>
+                    <ul>{data.terms.map((t, i) => <li key={i}>{t}</li>)}</ul>
+                  </div>
+                ) : null}
+              </>
+            )}
           </>
         ) : null}
 
         <p className="pay-note">
-          Tap any row to copy it. Need help? Email <a href={`mailto:${email}`}>{email}</a>.
+          Not sure about something? We’re happy to help — <a href={`mailto:${email}?subject=${encodeURIComponent(`Order ${orderNumber}`)}`}>{email}</a>
+          <br />Prices are estimates and may change due to import tariff conditions.
         </p>
       </div>
     </div>

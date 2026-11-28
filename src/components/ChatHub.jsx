@@ -1,5 +1,6 @@
 'use client'
 import { useState, useEffect } from 'react'
+import { usePathname } from 'next/navigation'
 import { CHAT, SITE } from '@/config/site'
 import { RevealEmail, RevealPhone } from '@/components/ContactReveal'
 
@@ -12,6 +13,7 @@ const LINK_META = {
 
 export default function ChatHub() {
   const [open, setOpen] = useState(false)
+  const onAdmin = (usePathname() || '').startsWith('/admin')
   // Email addresses must never appear as plaintext in the static HTML (scrape
   // protection + CLAUDE.md rule). The mailto: href is assembled only after mount,
   // so the server-rendered markup carries a harmless placeholder instead.
@@ -26,7 +28,7 @@ export default function ChatHub() {
   // ChatHub lives in the root layout and does not remount on navigation, so the
   // widget persists across client-side route changes.
   useEffect(() => {
-    if (!widget || widget.type !== 'tawk') return
+    if (onAdmin || !widget || widget.type !== 'tawk') return
     if (widget.value.includes('PROPERTY_ID')) return // pending — do not inject placeholder
     if (window.Tawk_API) return // already loaded (guards against a double-inject)
     let loaded = false
@@ -60,9 +62,9 @@ export default function ChatHub() {
     window.addEventListener('scroll', load, { once: true, passive: true })
     window.addEventListener('click', load, { once: true })
     return () => clearTimeout(t)
-  }, [widget])
+  }, [widget, onAdmin])
 
-  if (!links.length) return null
+  if (onAdmin || !links.length) return null
 
   // Single link channel, no expander needed
   if (links.length === 1) {

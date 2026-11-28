@@ -23,7 +23,10 @@
       "crypto-BTC",
       "crypto-USDT",
       "bank-transfer",
-      "credit-card"
+      "apple-pay",
+      "cashapp",
+      "chime",
+      "zelle"
     ],
     "currency": "USD",
     "minimum_order_usd": 0

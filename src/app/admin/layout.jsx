@@ -1,8 +1,13 @@
 import PasscodeGate from '@/components/admin/PasscodeGate'
 import './admin.css'
 
-export const metadata = { title: 'Admin — VoltTrack', robots: { index: false, follow: false } }
+export const metadata = { title: 'Reply portal', robots: { index: false, follow: false } }
 
+// `.vta` also tells admin.css to hide the shop's header, footer and chat bubble.
 export default function AdminLayout({ children }) {
-  return <PasscodeGate>{children}</PasscodeGate>
+  return (
+    <div className="vta">
+      <PasscodeGate>{children}</PasscodeGate>
+    </div>
+  )
 }

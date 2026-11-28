@@ -7,7 +7,8 @@ import { getOrder, markPaymentConfirmed } from '@/lib/orderStore'
 import { isValidOrderNumber } from '@/lib/orderNumber'
 import { sendMail } from '@/lib/mailer'
 import { buildEmailHtml } from '@/lib/emailTemplate'
-import { money } from '@/lib/order'
+import { money, orderDueNow, orderMethod, methodName } from '@/lib/order'
+import { screenshotReceivedEmail } from '@/lib/customerEmails'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -48,8 +49,9 @@ export async function POST(request) {
     rows: [
       { label: 'Customer', value: order.customerName || '—' },
       { label: 'Email', value: order.customerEmail || '—' },
-      ...(order.amountDueNow != null && order.amountDueNow !== order.amountDue
-        ? [{ label: 'Due now (first instalment)', value: money(order.amountDueNow) }]
+      { label: 'Payment method', value: methodName(order.paymentDetails?.methodId || orderMethod(order).id, order, order.paymentDetails?.methodLabel) },
+      ...(orderDueNow(order) !== Number(order.amountDue)
+        ? [{ label: 'Due now (first instalment)', value: money(orderDueNow(order)) }]
         : []),
       { label: 'Amount due', value: money(order.amountDue), highlight: true },
       ...(note ? [{ label: 'Customer note', heading: true }, { label: 'Note', value: note, block: true }] : []),
@@ -71,5 +73,11 @@ export async function POST(request) {
   }
 
   await markPaymentConfirmed(order.orderNumber)
+
+  // Friendly receipt for the customer — best-effort, never blocks the upload.
+  if (order.customerEmail) {
+    const ack = screenshotReceivedEmail(order)
+    await sendMail({ to: order.customerEmail, subject: ack.subject, html: ack.html, text: ack.text, replyTo: SITE.reply.channels.email })
+  }
   return NextResponse.json({ ok: true }, { headers: { 'Cache-Control': 'no-store' } })
 }
