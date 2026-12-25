@@ -36,9 +36,6 @@
 
 | # | Status | Title | URL Slug | Primary KW | Vol | KD |
 |---|---|---|---|---|---|---|
-| 21 | ☐ TODO | Talaria MX3 vs Sur-Ron Light Bee X: Budget Showdown | `/blog/talaria-mx3-vs-sur-ron-light-bee-x/` | talaria mx3 | 6,600 | 13 |
-| 22 | ☐ TODO | E-Ride Pro Mini Review: The Best Electric Pit Bike? | `/blog/e-ride-pro-mini-review/` | e ride pro mini | 4,400 | 15 |
-| 23 | ☐ TODO | Sur-Ron Battery Upgrade Guide: 60V vs 72V Explained | `/blog/sur-ron-battery-upgrade-guide/` | surron battery | 6,600 | 8 |
 | 24 | ☐ TODO | What Is the Stark Varg SM? Street-Legal Supermoto Explained | `/blog/stark-varg-sm-explained/` | stark varg sm | 1,600 | 18 |
 | 25 | ☐ TODO | STACYC vs KTM SX-E vs GasGas MC-E: Best Kids Electric Bike? | `/blog/stacyc-vs-ktm-vs-gasgas-kids/` | ktm stacyc | 320 | 11 |
 
@@ -48,19 +45,12 @@
 
 | # | Status | Title | URL Slug | Primary KW | Vol | KD |
 |---|---|---|---|---|---|---|
-| 26 | ☐ TODO | The Fastest Electric Dirt Bikes You Can Buy in 2026 | `/blog/fastest-electric-dirt-bikes-2026/` | fastest electric dirt bikes | 320 | 7 |
 | 27 | ☐ TODO | Best Electric Dirt Bikes Under $2,000 in 2026 | `/blog/best-electric-dirt-bikes-under-2000/` | electric dirt bike under $2000 | 320 | 9 |
-| 28 | ☐ TODO | Mini Electric Dirt Bike Buyer's Guide | `/blog/mini-electric-dirt-bike-guide/` | mini electric dirt bike | 1,600 | 13 |
-| 29 | ☐ TODO | How Much Do Electric Dirt Bikes Cost? Full 2026 Price Guide | `/blog/how-much-do-electric-dirt-bikes-cost/` | how much are electric dirt bikes | 210 | 11 |
 | 30 | ☐ TODO | Sur-Ron Light Bee X vs Talaria MX4: Which Should You Buy? | `/blog/sur-ron-light-bee-x-vs-talaria-mx4/` | surron lbx | 14,800 | 18 |
-| 31 | ☐ TODO | Talaria XXX Review: Triple-X Performance Explained | `/blog/talaria-xxx-review/` | talaria xxx top speed | 1,600 | 11 |
 | 32 | ☐ TODO | Zero XB Review: Is Zero's Electric Dirt Bike Worth $5,000? | `/blog/zero-xb-review/` | zero xb electric dirt bike | 50 | 12 |
 | 33 | ☐ TODO | Electric Dirt Bike for Beginners: The Complete Starting Guide | `/blog/electric-dirt-bike-for-beginners/` | electric dirt bike for beginners | 320 | 21 |
-| 34 | ☐ TODO | How Long Does an Electric Dirt Bike Battery Last? | `/blog/how-long-does-electric-dirt-bike-battery-last/` | electric dirt bike battery | 260 | 4 |
 | 35 | ☐ TODO | Electric Dirt Bike for Teenagers: Best Options by Age | `/blog/electric-dirt-bike-for-teenagers/` | electric dirt bike for teens | 1,300 | 16 |
 | 36 | ☐ TODO | Street Legal Electric Dirt Bikes in California: 2026 Guide | `/blog/street-legal-electric-dirt-bikes-california/` | california section 436.1 electric dirt bike | — | low |
-| 37 | ☐ TODO | KTM Freeride E-XC Review: The Full-Size Electric Trail Bike | `/blog/ktm-freeride-exc-review/` | ktm freeride e-xc | 1,300 | 21 |
-| 38 | ☐ TODO | Sur-Ron Upgrades: Complete Mod Guide for LBX & Ultra Bee | `/blog/sur-ron-upgrades-complete-guide/` | surron upgrades | 590 | 13 |
 | 39 | ☐ TODO | Altis Sigma MX vs Sur-Ron Ultra Bee: 98V vs 74V Showdown | `/blog/altis-sigma-mx-vs-sur-ron-ultra-bee/` | altis sigma mx electric dirt bike | 880 | 18 |
 | 40 | ☐ TODO | E-Ride Pro SR Review: 70MPH Electric Dirt Bike for $4,799 | `/blog/e-ride-pro-sr-review/` | e ride pro sr | 8,100 | 26 |
 
@@ -71,10 +61,7 @@
 | # | Status | Title | URL Slug | Primary KW | Vol | KD |
 |---|---|---|---|---|---|---|
 | 41 | ☐ TODO | Sur-Ron Light Bee X Top Speed: Stock vs Modded Results | `/blog/sur-ron-light-bee-x-top-speed/` | surron light bee x top speed | 3,600 *(high vol, KD 25 — competitive but strategic)* | 25 |
-| 42 | ☐ TODO | How Fast Does the Talaria X3 Go? All Variants Tested | `/blog/how-fast-does-talaria-x3-go/` | how fast does a talaria x3 go | 880 | 8 |
 | 43 | ☐ TODO | Sur-Ron vs Segway Xaber 300: Two Different Bikes, One Question | `/blog/sur-ron-vs-segway-xaber-300/` | segway dirt bike | 1,300 | 26 |
-| 44 | ☐ TODO | What Is the Cheapest Sur-Ron? Every Model Compared by Price | `/blog/cheapest-sur-ron/` | what is the cheapest surron | 320 | 13 |
-| 45 | ☐ TODO | Is the Talaria X3 Street Legal? The Honest Answer | `/blog/is-talaria-x3-street-legal/` | is the talaria x3 street legal | 210 | 7 |
 | 46 | ☐ TODO | Sur-Ron Frame Guide: Stock vs Aftermarket Options | `/blog/sur-ron-frame-guide/` | surron frame | 1,900 | 8 |
 | 47 | ☐ TODO | GasGas MC-E 2 Review: The Perfect First Electric Dirt Bike for Kids | `/blog/gasgas-mc-e-2-review/` | gasgas e2 | 210 | 15 |
 | 48 | ☐ TODO | Talaria XXX Battery Upgrade: Beginner's Guide (72V vs Stock) | `/blog/talaria-xxx-battery-upgrade/` | talaria xxx battery upgrade | 1,000 | 2 |
@@ -139,17 +126,15 @@
 | 72 | ☐ TODO | Talaria XXX Battery Upgrade: Advanced 74V EBMX & eWatt Performance Packs | `/blog/talaria-xxx-74v-performance-battery/` | talaria xxx battery upgrade | 1,000 | 2 |
 | 73 | ☐ TODO | Sur-Ron Ultra Bee Battery Upgrade: Everything You Need to Know | `/blog/sur-ron-ultra-bee-battery-upgrade/` | surron ultra bee battery | 390 | 4 |
 | 74 | ☐ TODO | STACYC Milwaukee Adapter: Double Your Kid's Ride Time for $75 | `/blog/stacyc-milwaukee-battery-adapter/` | stacyc battery adapter | 260 | 25 |
-| 75 | ☐ TODO | How to Make Your Electric Dirt Bike Battery Last Longer | `/blog/electric-dirt-bike-battery-life-tips/` | electric dirt bike battery | 260 | 4 |
-| 76 | ☐ TODO | Best Fast Chargers for Sur-Ron and Talaria Electric Bikes | `/blog/best-fast-chargers-surron-talaria/` | surron charger | 480 | 7 |
 
 ---
 
 ## TOTAL TRACKER SUMMARY
 - **Total posts in bank:** 76
-- **Published:** 22 (posts 1–10 at build, maintenance post 2026-08-08, Tier-1 posts 11–20 on 2026-08-15→09-08)
-- **Remaining in this tracker:** 54
+- **Published:** 37 (posts 1–10 at build, maintenance post 2026-08-08, Tier-1 posts 11–20 on 2026-08-15→09-08, batch of 15 on 2026-12-25)
+- **Remaining in this tracker:** 39
 - **Target publish rate:** 2–3 posts per week
-- **Next up:** post 21 (Talaria MX3 vs Sur-Ron Light Bee X), then the rest of Tier 1 (24, 25)
+- **Next up:** post 24 (Stark Varg SM), post 25 (STACYC vs KTM vs GasGas)
 
 ---
 
@@ -168,6 +153,21 @@
 | 8 | ~~Are Electric Dirt Bikes Street Legal in the USA~~ — merged 2026-08-06, 301 → `/guides/are-electric-dirt-bikes-street-legal/` (cannibalization fix) | `/blog/are-electric-dirt-bikes-street-legal-usa/` | 2026-07-24 |
 | 9 | Electric Dirt Bike vs Gas Dirt Bike | `/blog/electric-vs-gas-dirt-bike-cost-of-ownership/` | 2026-07-24 |
 | 10 | E-Ride Pro SS 2.0 vs Sur-Ron Light Bee X | `/blog/e-ride-pro-ss-vs-sur-ron-light-bee-x/` | 2026-07-24 |
+| 21 | Talaria MX3 vs Sur-Ron Light Bee X: Budget Showdown | `/blog/talaria-mx3-vs-sur-ron-light-bee-x/` | 2026-12-25 |
+| 22 | E-Ride Pro Mini Review | `/blog/e-ride-pro-mini-review/` | 2026-12-25 |
+| 23 | Sur-Ron Battery Upgrade Guide: 60V vs 72V | `/blog/sur-ron-battery-upgrade-guide/` | 2026-12-25 |
+| 26 | The Fastest Electric Dirt Bikes 2026 | `/blog/fastest-electric-dirt-bikes-2026/` | 2026-12-25 |
+| 28 | Mini Electric Dirt Bike Buyer's Guide | `/blog/mini-electric-dirt-bike-guide/` | 2026-12-25 |
+| 29 | How Much Do Electric Dirt Bikes Cost? | `/blog/how-much-do-electric-dirt-bikes-cost/` | 2026-12-25 |
+| 31 | Talaria XXX Review | `/blog/talaria-xxx-review/` | 2026-12-25 |
+| 34 | How Long Does an Electric Dirt Bike Battery Last? | `/blog/how-long-does-electric-dirt-bike-battery-last/` | 2026-12-25 |
+| 37 | KTM Freeride E-XC Review | `/blog/ktm-freeride-exc-review/` | 2026-12-25 |
+| 38 | Sur-Ron Upgrades: Complete Mod Guide | `/blog/sur-ron-upgrades-complete-guide/` | 2026-12-25 |
+| 42 | How Fast Does the Talaria X3 Go? | `/blog/how-fast-does-talaria-x3-go/` | 2026-12-25 |
+| 44 | What Is the Cheapest Sur-Ron? | `/blog/cheapest-sur-ron/` | 2026-12-25 |
+| 45 | Is the Talaria X3 Street Legal? | `/blog/is-talaria-x3-street-legal/` | 2026-12-25 |
+| 75 | How to Make Your Battery Last Longer | `/blog/electric-dirt-bike-battery-life-tips/` | 2026-12-25 |
+| 76 | Best Fast Chargers for Sur-Ron and Talaria | `/blog/best-fast-chargers-surron-talaria/` | 2026-12-25 |
 
 *Fill in URL and date as each post is published.*
 

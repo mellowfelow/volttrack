@@ -2367,7 +2367,7 @@ export const POSTS = [
     sections: [
       { h2: 'Price and what you get', paras: [
         'The Talaria MX3 enters the class at roughly $3,390 — the lowest price from either brand for a full-size electric dirt bike. For that money you get a 60V system, around 6 kW peak, and a top speed in the mid-40s. The Sur-Ron Light Bee X runs $4,999 and delivers 10 kW peak, 72V/35Ah and 47 mph.',
-        'On sticker price alone, the Talaria wins easily. But the Sur-Ron packs a bigger battery and more power for the premium, and both bikes are still off-road / OHV use only.',
+        'On sticker price alone, the Talaria wins easily. But the Sur-Ron packs a bigger battery and more power for the premium, and both bikes are still off-road / OHV use only. Prices are estimates and may change due to import tariff conditions.',
       ] },
       { h2: 'Aftermarket and upgrades', paras: [
         'This is where the gap is real. The [Sur-Ron Light Bee X](/product/sur-ron-light-bee-x/) sits at the centre of the deepest parts ecosystem in the electric dirt bike world — batteries from Chi, eWatt and DHS, EBMX controllers, aftermarket suspension, plastics, wheels and more. If you plan to modify, that depth is worth real money.',
@@ -2414,7 +2414,7 @@ export const POSTS = [
         'Electric pit bikes reward short, intense sessions — no warm-up, no noise, no fumes. That changes how and where you ride, and the Mini makes the most of it.',
       ] },
       { h2: 'Value compared to alternatives', paras: [
-        'Against the [Altis Delta](/product/altis-delta/) at $2,799 and the [Sur-Ron Hyper Bee](/product/sur-ron-hyper-bee/) at $3,699, the Mini sits at a lower price point targeting a less performance-focused rider. If raw speed matters, those bikes win. If a compact, affordable pit bike that just works is the goal, the Mini earns its place in the range.',
+        'Against the [Altis Delta](/product/altis-delta/) at $2,799 and the [Sur-Ron Hyper Bee](/product/sur-ron-hyper-bee/) at $3,699, the Mini sits at a lower price point targeting a less performance-focused rider. If raw speed matters, those bikes win. If a compact, affordable pit bike that just works is the goal, the Mini earns its place in the range. All bikes are off-road / OHV use only. Prices are estimates and may change due to import tariff conditions.',
       ] },
     ],
     faqs: [
@@ -2430,7 +2430,7 @@ export const POSTS = [
     metaTitle: 'Sur-Ron Battery Upgrade: 60V vs 72V',
     date: '2026-12-25',
     primaryKw: 'surron battery',
-    metaDesc: 'Sur-Ron battery upgrade guide: 60V vs 72V packs explained — range, speed, cost and compatibility. Honest advice from a dealer that sells Sur-Ron and upgrade packs.',
+    metaDesc: 'Sur-Ron battery upgrade guide — 60V vs 72V packs explained with range, speed, cost and compatibility. Honest advice from an authorized US dealer.',
     excerpt: 'Upgrading the Sur-Ron battery is the single biggest performance change you can make. Here is what to know before you spend.',
     intro: [
       'The battery is the heart of any [Sur-Ron](/brands/sur-ron/), and upgrading it is the single biggest performance change you can make — more range, more speed, and often better power delivery. But the choice between 60V and 72V packs is not as simple as "more volts is better."',
@@ -2455,7 +2455,7 @@ export const POSTS = [
       ] },
       { h2: 'Compatibility and fitment', paras: [
         'Light Bee X packs are not interchangeable with Ultra Bee packs without modification. Before ordering, confirm that the upgrade pack fits your model and year, that the connector matches or an adapter is included, and that your charger is rated for the new voltage.',
-        'If you are unsure, [contact us](/contact/) and tell us your bike model and year. We will point you at the right options rather than guessing.',
+        'If you are unsure, [contact us](/contact/) and tell us your bike model and year. We will point you at the right options rather than guessing. All Sur-Ron bikes are off-road / OHV use only. Prices are estimates and may change due to import tariff conditions.',
       ] },
     ],
     faqs: [
@@ -2583,7 +2583,7 @@ export const POSTS = [
       ] },
       { h2: 'What is the best value?', paras: [
         'For kids, the [Razor MX350](/product/razor-mx350/) at $389 is unbeatable. For adults, the $3,500-$5,000 bracket — the Talaria MX4, Sur-Ron Light Bee X and E-Ride Pro SS — offers the most riding per dollar. Beyond $7,000 you are paying for race-spec performance that most trail riders will never use.',
-        'Visit our [cheap electric dirt bikes](/shop/cheap-electric-dirt-bikes/) category for every model under $3,000.',
+        'Most bikes in every bracket are off-road / OHV use only. Visit our [cheap electric dirt bikes](/shop/cheap-electric-dirt-bikes/) category for every model under $3,000.',
       ] },
     ],
     faqs: [
@@ -2702,7 +2702,7 @@ export const POSTS = [
       ] },
       { h2: 'The price question', paras: [
         'At $11,499 the Freeride is a premium product. What you are paying for is factory WP suspension, KTM build quality, a large 5.5 kWh battery, and the support network of a major manufacturer. Whether that justifies nearly double the price of a Talaria Dragon is a personal question.',
-        'If factory quality and suspension matter to you — and on rough trails they genuinely do — the Freeride earns its price. If you are primarily riding smooth trails and want value, the lighter, cheaper options in the class are hard to argue against. All bikes are off-road / OHV use only.',
+        'If factory quality and suspension matter to you — and on rough trails they genuinely do — the Freeride earns its price. If you are primarily riding smooth trails and want value, the lighter, cheaper options in the class are hard to argue against. All bikes are off-road / OHV use only. Prices are estimates and may change due to import tariff conditions.',
       ] },
     ],
     faqs: [
@@ -2747,7 +2747,7 @@ export const POSTS = [
       ] },
       { h2: 'What to skip', paras: [
         'Aesthetic mods like custom plastics and graphics look good but add nothing to performance. Cheap eBay controllers with no brand backing are a risk at speed. And full custom builds that exceed $3,000 in parts can approach the cost of a new, faster bike — at which point stepping up to an [Ultra Bee HP](/product/sur-ron-ultra-bee-hp/) or [Talaria Dragon](/product/talaria-dragon/) makes more sense.',
-        'Upgrade the bike you have until the upgrades cost more than the jump to the next bike. That is the practical ceiling for modding.',
+        'Upgrade the bike you have until the upgrades cost more than the jump to the next bike. That is the practical ceiling for modding. Prices are estimates and may change due to import tariff conditions.',
       ] },
     ],
     faqs: [
@@ -2784,7 +2784,7 @@ export const POSTS = [
       ] },
       { h2: 'Can you make it faster?', paras: [
         'The aftermarket for the Talaria X3 is growing but not as deep as the [Sur-Ron Light Bee X](/product/sur-ron-light-bee-x/) ecosystem. A controller swap or battery upgrade can add speed, but the gains are more modest than what a Sur-Ron achieves with the same investment.',
-        'Our honest advice: buy the X3 for what it does stock, not as a project platform. If you want 60+ mph, the [Talaria XXX](/product/talaria-sting-xxx/) at $6,649 delivers that from the factory. Both are off-road / OHV use only.',
+        'Our honest advice: buy the X3 for what it does stock, not as a project platform. If you want 60+ mph, the [Talaria XXX](/product/talaria-sting-xxx/) at $6,649 delivers that from the factory. Both are off-road / OHV use only. Prices are estimates and may change due to import tariff conditions.',
       ] },
     ],
     faqs: [
@@ -2866,7 +2866,7 @@ export const POSTS = [
       ] },
       { h2: 'The honest bottom line', paras: [
         'The Talaria X3 is a fantastic trail bike. It is not a street bike, and no amount of bolt-on accessories changes that. If you buy it knowing it is off-road only and ride it on trails, private land or OHV areas, it is one of the best values in the class. If you need to ride on public roads, it is the wrong bike.',
-        'We would rather lose a sale than sell you something that gets you a ticket. See our [street-legal electric bikes](/shop/street-legal-electric-bikes/) category for models that offer a road-use path.',
+        'We would rather lose a sale than sell you something that gets you a ticket. See our [street-legal electric bikes](/shop/street-legal-electric-bikes/) category for models that offer a road-use path. Prices are estimates and may change due to import tariff conditions.',
       ] },
     ],
     faqs: [
@@ -2882,7 +2882,7 @@ export const POSTS = [
     metaTitle: 'Electric Dirt Bike Battery Tips',
     date: '2026-12-25',
     primaryKw: 'electric dirt bike battery',
-    metaDesc: 'How to make your electric dirt bike battery last longer — charging habits, storage tips and the mistakes that kill packs early. Practical advice from a US dealer.',
+    metaDesc: 'Make your electric dirt bike battery last longer — charging habits, storage tips and mistakes that kill packs early. Practical advice from a dealer.',
     excerpt: 'The right charging and storage habits can double the useful life of your electric dirt bike battery. Here are the ones that actually matter.',
     intro: [
       'Your battery is the most expensive single component on your electric dirt bike, and how you charge and store it has more impact on its lifespan than how hard you ride. The difference between good habits and bad ones can be two or three extra years of strong performance.',
