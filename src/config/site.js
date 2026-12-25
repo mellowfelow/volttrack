@@ -69,8 +69,13 @@ export const PAYMENT_METHODS = [
   },
   {
     id: 'credit-card',
-    label: 'Credit Card (coming soon)',
-    disabled: true,
+    label: 'Credit Card',
+    hint: 'We send you a secure payment link by email after confirming your order.',
+    opening: 'Click the secure link below to pay {amount} by credit or debit card.',
+    closing: 'You will receive a confirmation email once your payment is processed. Contact us if the link has expired.',
+    fields: [
+      { label: 'Secure payment link', required: true },
+    ],
   },
   {
     id: 'cashapp',

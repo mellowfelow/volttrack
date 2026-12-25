@@ -13,7 +13,7 @@ export default function Footer() {
       <div className="container">
         <div className="footer-grid">
           <div>
-            <h4>⚡ {SITE.name}</h4>
+            <h4>{SITE.name}</h4>
             <p className="muted">
               America&rsquo;s expert electric dirt bike destination. Sur-Ron, Stark Future,
               STACYC, Talaria &amp; more. {SITE.freeShippingText}.

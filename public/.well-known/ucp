@@ -46,6 +46,7 @@
     "crypto-USDT",
     "bank-transfer",
     "apple-pay",
+    "credit-card",
     "cashapp",
     "chime",
     "zelle"
