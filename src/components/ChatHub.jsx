@@ -23,6 +23,7 @@ export default function ChatHub() {
       loaded = true
       window.Tawk_API = window.Tawk_API || {}
       window.Tawk_LoadStart = new Date()
+      window.Tawk_API.customStyle = { visibility: { desktop: { popup: { display: 'none' } }, mobile: { popup: { display: 'none' } } } }
       window.Tawk_API.onLoad = () => {
         window.Tawk_API.hideWidget()
         setTawkReady(true)
