@@ -2352,6 +2352,608 @@ export const POSTS = [
     ],
     cta: { text: 'Shop youth electric motocross bikes', href: '/shop/youth-electric-dirt-bikes/' },
   },
+  {
+    slug: 'talaria-mx3-vs-sur-ron-light-bee-x',
+    title: 'Talaria MX3 vs Sur-Ron Light Bee X: Budget Showdown',
+    metaTitle: 'Talaria MX3 vs Sur-Ron Light Bee X',
+    date: '2026-12-25',
+    primaryKw: 'talaria mx3',
+    metaDesc: 'Talaria MX3 vs Sur-Ron Light Bee X compared by a dealer that sells both. Price, specs, aftermarket and which is the smarter buy for the money.',
+    excerpt: 'The Talaria MX3 undercuts the Sur-Ron Light Bee X by over a thousand dollars. Here is what that price difference buys — and what it does not.',
+    intro: [
+      'The [Talaria Sting MX3](/brands/talaria/) is the cheapest way into the lightweight electric dirt bike class from a major brand, undercutting the [Sur-Ron Light Bee X](/product/sur-ron-light-bee-x/) by well over $1,000. At that gap, the question is not whether the MX3 is good — it is — but whether the Sur-Ron justifies the premium.',
+      'We sell both brands and have no reason to push you toward either. This is the honest comparison by price, specs, aftermarket and real-world riding.',
+    ],
+    sections: [
+      { h2: 'Price and what you get', paras: [
+        'The Talaria MX3 enters the class at roughly $3,390 — the lowest price from either brand for a full-size electric dirt bike. For that money you get a 60V system, around 6 kW peak, and a top speed in the mid-40s. The Sur-Ron Light Bee X runs $4,999 and delivers 10 kW peak, 72V/35Ah and 47 mph.',
+        'On sticker price alone, the Talaria wins easily. But the Sur-Ron packs a bigger battery and more power for the premium, and both bikes are still off-road / OHV use only.',
+      ] },
+      { h2: 'Aftermarket and upgrades', paras: [
+        'This is where the gap is real. The [Sur-Ron Light Bee X](/product/sur-ron-light-bee-x/) sits at the centre of the deepest parts ecosystem in the electric dirt bike world — batteries from Chi, eWatt and DHS, EBMX controllers, aftermarket suspension, plastics, wheels and more. If you plan to modify, that depth is worth real money.',
+        'The Talaria MX3 has a growing but smaller aftermarket. It is a better ride-it-as-it-comes machine than a project platform. If you just want a fun, capable trail bike and do not plan to swap batteries or controllers, that is not a problem.',
+      ] },
+      { h2: 'Ride feel and who each suits', paras: [
+        'The MX3 is slightly lighter and simpler, which newer riders appreciate. The Light Bee X has the more refined suspension and motor tune, which experienced riders notice on longer or harder rides.',
+        'If this is your first electric dirt bike and budget matters, the Talaria gets you riding for less. If you have ridden before and care about the deeper ownership experience, the Sur-Ron\'s premium makes sense. Both are strong choices in a class that did not exist five years ago.',
+      ] },
+      { h2: 'Resale value', paras: [
+        'The Sur-Ron Light Bee X holds its value better than any bike in the class, thanks to deep demand and that aftermarket. A used MX3 sells for less, but it also costs less new — the percentage loss can be similar. Factor in what you plan to do in two or three years when you compare the prices.',
+      ] },
+    ],
+    faqs: [
+      { q: 'Is the Talaria MX3 as good as a Sur-Ron?', a: 'It is a capable bike that gets you riding for considerably less money. The Sur-Ron Light Bee X is more refined, more powerful and has a far deeper aftermarket, but the MX3 is not trying to be the same bike — it is the budget entry and does that well.' },
+      { q: 'How fast is the Talaria MX3?', a: 'Around 45 mph from its 60V system and roughly 6 kW peak motor. That is a few mph under the Sur-Ron Light Bee X in stock form, but fast enough for most trail riding.' },
+      { q: 'Can you upgrade the Talaria MX3?', a: 'The aftermarket is growing, but the selection of batteries, controllers and bolt-on parts is much smaller than the Sur-Ron\'s. Buy the MX3 for what it does out of the box, not as a project platform.' },
+    ],
+    cta: { text: 'Compare Talaria bikes', href: '/brands/talaria/' },
+  },
+  {
+    slug: 'e-ride-pro-mini-review',
+    title: 'E-Ride Pro Mini Review: The Best Electric Pit Bike in 2026?',
+    metaTitle: 'E-Ride Pro Mini Review 2026',
+    date: '2026-12-25',
+    primaryKw: 'e ride pro mini',
+    metaDesc: 'E-Ride Pro Mini review — specs, price, ride feel and who it suits. An honest look at the compact electric pit bike from a US dealer that stocks it.',
+    excerpt: 'The E-Ride Pro Mini packs surprising power into a compact frame. Here is our honest review from a dealer that sells the full E-Ride Pro range.',
+    intro: [
+      'The E-Ride Pro Mini is one of the more interesting bikes in the electric pit bike class — compact, lightweight, and priced to get riders on the dirt without a four-figure stretch. It sits below the full-size [E-Ride Pro SS](/product/e-ride-pro-ss/) and [E-Ride Pro SR](/product/e-ride-pro-sr/) in the range, targeting a different rider entirely.',
+      'We stock the full [E-Ride Pro](/brands/e-ride-pro/) range. This is an honest look at what the Mini does, who it suits, and where it falls short.',
+    ],
+    sections: [
+      { h2: 'Specs and what they mean in practice', paras: [
+        'The Mini runs a smaller motor and battery than its full-size siblings, keeping weight down and price accessible. That trade-off is deliberate — this is a pit bike, not a trail bike. It is built for short, fun sessions on a track or in a yard, not 20-mile trail runs.',
+        'Top speed sits in the mid-30s, which is plenty for the compact wheelbase. Riders who want 50+ mph need the full-size [E-Ride Pro SS](/product/e-ride-pro-ss/) or the flagship [E-Ride Pro SR](/product/e-ride-pro-sr/).',
+      ] },
+      { h2: 'Who the Mini is for', paras: [
+        'Teenagers stepping up from a Razor, adults who want a fun pit bike for the paddock or compound, and riders who need something small enough to toss in a truck bed. It is not a first bike for a small child — the [STACYC](/brands/stacyc/) range or [Razor MX350](/product/razor-mx350/) serve that audience better.',
+        'If you ride mainly on a small private track or use a pit bike around an event paddock, the Mini is easy to recommend. If you need range, top speed or full-size ergonomics, look at the rest of the [E-Ride Pro](/brands/e-ride-pro/) lineup instead.',
+      ] },
+      { h2: 'Build quality and ride feel', paras: [
+        'The frame is solid, the suspension is basic but adequate for pit-bike duty, and the brakes stop it cleanly. It is not trying to compete with the [Altis Delta](/product/altis-delta/) on power or spec, but it feels planted and fun at the speed it is designed for.',
+        'Electric pit bikes reward short, intense sessions — no warm-up, no noise, no fumes. That changes how and where you ride, and the Mini makes the most of it.',
+      ] },
+      { h2: 'Value compared to alternatives', paras: [
+        'Against the [Altis Delta](/product/altis-delta/) at $2,799 and the [Sur-Ron Hyper Bee](/product/sur-ron-hyper-bee/) at $3,699, the Mini sits at a lower price point targeting a less performance-focused rider. If raw speed matters, those bikes win. If a compact, affordable pit bike that just works is the goal, the Mini earns its place in the range.',
+      ] },
+    ],
+    faqs: [
+      { q: 'How fast is the E-Ride Pro Mini?', a: 'Mid-30s mph, which is appropriate for a compact pit bike. If you need more speed, the full-size E-Ride Pro SS delivers 60 mph.' },
+      { q: 'Is the E-Ride Pro Mini good for kids?', a: 'It suits teenagers and smaller adults, but younger children are better served by a STACYC balance bike or a Razor Dirt Rocket, which are designed for lower speeds and lighter riders.' },
+      { q: 'What is the range of the E-Ride Pro Mini?', a: 'Enough for typical pit-bike sessions of 30-60 minutes of riding. It is designed for short, fun bursts, not extended trail runs.' },
+    ],
+    cta: { text: 'Shop the E-Ride Pro range', href: '/brands/e-ride-pro/' },
+  },
+  {
+    slug: 'sur-ron-battery-upgrade-guide',
+    title: 'Sur-Ron Battery Upgrade Guide: 60V vs 72V Explained',
+    metaTitle: 'Sur-Ron Battery Upgrade: 60V vs 72V',
+    date: '2026-12-25',
+    primaryKw: 'surron battery',
+    metaDesc: 'Sur-Ron battery upgrade guide: 60V vs 72V packs explained — range, speed, cost and compatibility. Honest advice from a dealer that sells Sur-Ron and upgrade packs.',
+    excerpt: 'Upgrading the Sur-Ron battery is the single biggest performance change you can make. Here is what to know before you spend.',
+    intro: [
+      'The battery is the heart of any [Sur-Ron](/brands/sur-ron/), and upgrading it is the single biggest performance change you can make — more range, more speed, and often better power delivery. But the choice between 60V and 72V packs is not as simple as "more volts is better."',
+      'This guide covers what each voltage means in practice, the brands worth looking at, compatibility with your bike, and the realistic costs — from a dealer that sells both Sur-Ron bikes and aftermarket upgrade packs. For OEM replacement batteries, see our [batteries & chargers](/parts-accessories/batteries-chargers/) range.',
+    ],
+    sections: [
+      { h2: 'Stock battery: what you are starting with', paras: [
+        'The [Sur-Ron Light Bee X](/product/sur-ron-light-bee-x/) ships with a 72V/35Ah pack. The older Light Bee S shipped with a 60V/32Ah pack. The [Ultra Bee HP](/product/sur-ron-ultra-bee-hp/) carries a 74V/60Ah pack that is larger and not interchangeable with Light Bee packs without modification.',
+        'If you have a Light Bee X, your stock battery is already 72V. The common upgrade path is a higher-capacity 72V pack — more amp-hours for more range and sustained power — rather than changing voltage.',
+      ] },
+      { h2: '60V vs 72V: what changes', paras: [
+        'Higher voltage means more potential speed and snappier throttle response. A 72V pack on a bike originally specced for 60V can add 5-10 mph of top speed and noticeably sharper acceleration, depending on the controller.',
+        'The trade-off: a 72V pack on a 60V-specced controller works, but only some of the extra voltage reaches the motor. To unlock the full benefit, riders often pair a 72V battery with an aftermarket controller — which adds cost and complexity. If you just want more range at the same voltage, a higher amp-hour 60V pack is simpler and cheaper.',
+      ] },
+      { h2: 'Brands to consider', paras: [
+        'Chi Battery Systems, eWatt and DHS are the names you will see most. Chi packs are popular for their balance of capacity, weight and build quality. EBMX pairs controllers with matching batteries for riders chasing maximum performance. Each brand has a different approach to cell selection, BMS and warranty.',
+        'Buy from a known brand with a proper BMS and warranty rather than the cheapest cells you can find. A battery failure at 50 mph is not the place to discover you saved $200.',
+      ] },
+      { h2: 'What it costs', paras: [
+        'A quality 72V upgrade pack for the Light Bee X typically runs $1,200–$2,500 depending on capacity and brand. A matching aftermarket controller adds $400–$1,000. The total for a full battery-and-controller upgrade can approach $3,000, which is a significant investment on a $4,999 bike.',
+        'For riders who want more range without the expense and complexity of a full upgrade, a second stock battery is a practical option — swap it trailside and double your ride time. We stock OEM packs in our [batteries & chargers](/parts-accessories/batteries-chargers/) section.',
+      ] },
+      { h2: 'Compatibility and fitment', paras: [
+        'Light Bee X packs are not interchangeable with Ultra Bee packs without modification. Before ordering, confirm that the upgrade pack fits your model and year, that the connector matches or an adapter is included, and that your charger is rated for the new voltage.',
+        'If you are unsure, [contact us](/contact/) and tell us your bike model and year. We will point you at the right options rather than guessing.',
+      ] },
+    ],
+    faqs: [
+      { q: 'Can I put a 72V battery in a 60V Sur-Ron?', a: 'Physically, yes — most 72V packs fit the Light Bee frame. The stock 60V controller will accept it but will not use the full voltage. For the full speed and power benefit, pair the 72V pack with an aftermarket controller.' },
+      { q: 'How much range does a battery upgrade add?', a: 'It depends on the pack capacity, but a jump from a stock 35Ah to a 50Ah or 60Ah pack can add 30-50% more range in real-world riding. Higher capacity means more riding time before the power curve drops off.' },
+      { q: 'Is a Sur-Ron battery upgrade worth it?', a: 'For riders who want meaningfully more range or more speed, yes — it is the single most impactful upgrade. For riders happy with stock performance, the money may be better spent on suspension, tyres or just more riding.' },
+    ],
+    cta: { text: 'Shop batteries & chargers', href: '/parts-accessories/batteries-chargers/' },
+  },
+  {
+    slug: 'fastest-electric-dirt-bikes-2026',
+    title: 'The Fastest Electric Dirt Bikes You Can Buy in 2026',
+    metaTitle: 'Fastest Electric Dirt Bikes 2026',
+    date: '2026-12-25',
+    primaryKw: 'fastest electric dirt bikes',
+    metaDesc: 'The fastest electric dirt bikes in 2026 ranked by real-world top speed — from 50mph trail bikes to 85mph full-size machines. Honest specs from a US dealer.',
+    excerpt: 'From 50 mph trail bikes to 85 mph full-size machines, here are the fastest electric dirt bikes you can actually buy in 2026.',
+    intro: [
+      'Speed sells, but on dirt what matters is usable power — not just a number on a spec sheet. The fastest electric dirt bikes in 2026 range from lightweight 50 mph trail bikes to full-size machines that push past 80 mph, and the right one depends entirely on where and how you ride.',
+      'This is our honest ranking of the fastest electric dirt bikes we sell, with real-world context for each. Prices are estimates and may change due to import tariff conditions.',
+    ],
+    sections: [
+      { h2: 'Talaria Dragon — 70 mph', paras: [
+        'The [Talaria Dragon](/product/talaria-dragon/) is the top of the Talaria range: 88V, 28 kW peak, 70 mph and an estimated 93 miles of range from a massive 58.5 Ah battery. At roughly $7,649 it offers the best range-to-speed ratio in the class. It is a full-size machine at around 220 lb, so this is not a lightweight trail bike — it is built for fast open terrain.',
+      ] },
+      { h2: 'Sur-Ron Storm Bee — 68 mph', paras: [
+        'The [Sur-Ron Storm Bee](/product/sur-ron-storm-bee/) is a full-size electric motocross bike: 84V, 22.5 kW peak and 68 mph. At 265 lb and $8,499, it is built for closed-course racing rather than trail riding. The 55 Ah battery delivers around 75 miles of range, which is competitive for the class.',
+      ] },
+      { h2: 'E-Ride Pro SR — 62-70 mph', paras: [
+        'The [E-Ride Pro SR](/product/e-ride-pro-sr/) is E-Ride Pro\'s flagship: 72V, 25 kW peak, and a claimed top speed of 62-70 mph depending on rider weight and mode. At $4,799 it is significantly cheaper than the Storm Bee or Dragon, with an estimated 100 miles of range from a 50 Ah battery. For the speed-per-dollar buyer, this is hard to beat.',
+      ] },
+      { h2: 'Talaria Sting XXX — 60 mph', paras: [
+        'The [Talaria Sting XXX](/product/talaria-sting-xxx/) pushes 60 mph from a 10.5 kW motor and unique frame-spine 60V battery. At 132 lb and $6,649, it is lighter than the full-size machines above and aimed at aggressive closed-course riders who want speed without bulk.',
+      ] },
+      { h2: 'Segway Xaber 300 — 60 mph', paras: [
+        'The [Segway Xaber 300](/product/segway-xaber-300/) is Segway\'s entry into serious electric dirt biking: 72V, 21 kW, 60 mph and Samsung 50S cells. At $5,299 and around 240 lb it is a full-size machine with the backing of Segway\'s engineering and warranty. Range sits at 62 miles.',
+      ] },
+      { h2: 'Sur-Ron Ultra Bee HP — 56 mph', paras: [
+        'The [Sur-Ron Ultra Bee HP](/product/sur-ron-ultra-bee-hp/) runs a 21 kW HairPin motor, 74V/60Ah battery and hits 56 mph. At $6,499 and 187 lb it splits the difference between lightweight trail bike and full-size machine. The [Ultra Bee MX](/product/sur-ron-ultra-bee-mx/) variant is built for closed-course motocross.',
+      ] },
+      { h2: 'Full-size machines: Zero FX — 85 mph', paras: [
+        'The [Zero FX](/product/zero-fx/) is in a different weight and price class at 298 lb, $12,495 and roughly 85 mph. It is a dual-sport with a 7.2 kWh battery and around 91 miles of city range. If street legality and highway-capable speed matter, it is the only option here — but it is not really a dirt bike in the traditional sense.',
+      ] },
+      { h2: 'Speed is not everything', paras: [
+        'The bikes above are ranked by top speed, but on dirt, usable power matters more than peak mph. A 110 lb [Sur-Ron Light Bee X](/product/sur-ron-light-bee-x/) at 47 mph will leave a 265 lb Storm Bee behind in tight single-track. Buy for how you ride, not just how fast you can go in a straight line.',
+        'All bikes listed are off-road / OHV use only unless a street-legal path is noted on the product page. California Vehicle Code Section 436.1 applies to OHV registration in California.',
+      ] },
+    ],
+    faqs: [
+      { q: 'What is the fastest electric dirt bike?', a: 'The Zero FX reaches roughly 85 mph, but it is a 298 lb dual-sport. For a traditional dirt bike, the Talaria Dragon at 70 mph and the Sur-Ron Storm Bee at 68 mph are the fastest models in 2026.' },
+      { q: 'Is a faster electric dirt bike better?', a: 'Not necessarily. On dirt, weight and handling often matter more than top speed. A lighter bike like the Sur-Ron Light Bee X at 47 mph can be more fun and more capable on tight trails than a heavier, faster machine.' },
+      { q: 'How fast is a Sur-Ron Light Bee X?', a: 'Around 47 mph in stock form. It is not the fastest in the class, but its 110 lb weight makes it one of the most agile.' },
+    ],
+    cta: { text: 'Shop adult electric dirt bikes', href: '/shop/adult-electric-dirt-bikes/' },
+  },
+  {
+    slug: 'mini-electric-dirt-bike-guide',
+    title: 'Mini Electric Dirt Bike Buyer\'s Guide: Everything You Need to Know',
+    metaTitle: 'Mini Electric Dirt Bike Guide 2026',
+    date: '2026-12-25',
+    primaryKw: 'mini electric dirt bike',
+    metaDesc: 'Mini electric dirt bike buyer\'s guide — the best small electric dirt bikes for kids, teens and adults in 2026. Sizing, speed and honest recommendations.',
+    excerpt: 'Mini electric dirt bikes range from $229 starter bikes to $3,699 high-performance machines. Here is how to pick the right one.',
+    intro: [
+      'Mini electric dirt bikes cover a huge range — from the [Razor MX125](/product/razor-mx125/) at $229 and 8 mph to the [Sur-Ron Hyper Bee](/product/sur-ron-hyper-bee/) at $3,699 and 50 mph. The word "mini" means different things depending on who is riding and where.',
+      'This guide breaks down the mini electric dirt bike class by rider age, intended use and budget, with honest recommendations from a dealer that stocks every option listed.',
+    ],
+    sections: [
+      { h2: 'What counts as a mini electric dirt bike?', paras: [
+        'Generally, a mini is any electric dirt bike with a compact frame — either sized for kids or built as a smaller-format bike for adults. That includes kid-specific bikes like the Razor range, youth motocross bikes like the [KTM SX-E 3](/product/ktm-sx-e-3/), and compact adult bikes like the [Altis Delta](/product/altis-delta/) and [Sur-Ron Hyper Bee](/product/sur-ron-hyper-bee/).',
+        'The common thread is a smaller wheelbase and lower seat height than a full-size machine, making them easier to handle at lower speeds and in tighter spaces.',
+      ] },
+      { h2: 'Best minis for kids under 10', paras: [
+        'For younger kids, the [Razor MX125](/product/razor-mx125/) at $229 and 8 mph is the simplest entry point. It is a training-wheel-level bike that teaches throttle control safely. The [Razor MX350](/product/razor-mx350/) steps up to 14 mph for $389 and suits 10-13 year olds who have outgrown the MX125.',
+        'For serious young riders, the [GasGas MC-E 2](/product/gasgas-mc-e-2/) at $2,249 and the [KTM SX-E 3](/product/ktm-sx-e-3/) at $3,649 are real motocross bikes scaled for kids. They cost more, but the build quality and adjustable modes mean a child grows with the bike. See our [best electric dirt bikes for kids guide](/guides/best-electric-dirt-bikes-for-kids/) for sizing by age.',
+      ] },
+      { h2: 'Best minis for teens', paras: [
+        'Teenagers typically outgrow kids\' bikes quickly. The [Razor MX500](/product/razor-mx500/) at $459 is a budget option at 15 mph, but most teens are better served by a [Sur-Ron Hyper Bee](/product/sur-ron-hyper-bee/) at $3,699 or a [Talaria Sting R MX4](/product/talaria-sting-r-mx4/) at $3,735 — real trail bikes that happen to be compact and lightweight.',
+        'Our [best electric dirt bikes for teens guide](/guides/best-electric-dirt-bikes-for-teens/) covers more options by age and skill level.',
+      ] },
+      { h2: 'Best minis for adults', paras: [
+        'Adults looking for a compact electric dirt bike typically want either a pit bike or a lightweight trail bike. The [Altis Delta](/product/altis-delta/) at $2,799 delivers 62 mph and 13 kW in a pit-bike form factor. The [Sur-Ron Hyper Bee](/product/sur-ron-hyper-bee/) at 86 lb and 50 mph is the lightest Sur-Ron made — a true mini trail bike.',
+        'If you want something between a pit bike and a full-size machine, the [Sur-Ron Light Bee X](/product/sur-ron-light-bee-x/) at 110 lb sits in the sweet spot. It is compact enough to toss in a truck bed but fast enough at 47 mph for real trail riding.',
+      ] },
+      { h2: 'What to check before buying', paras: [
+        'Match the bike to the rider, not the other way around. Check seat height against the rider\'s inseam, weight capacity against the rider\'s weight, and top speed against the rider\'s experience. A bike that is too fast is dangerous; a bike that is too slow gets outgrown in months.',
+        'All bikes listed are off-road / OHV use only. Prices are estimates and may change due to import tariff conditions.',
+      ] },
+    ],
+    faqs: [
+      { q: 'What is the best mini electric dirt bike for a 10 year old?', a: 'The Razor MX350 at $389 is the most popular entry. For a child who is already riding confidently, the GasGas MC-E 2 or KTM SX-E 3 are real motocross bikes scaled for young riders.' },
+      { q: 'How fast do mini electric dirt bikes go?', a: 'From 8 mph for a Razor MX125 to 62 mph for the Altis Delta. Speed depends on the class — kids\' bikes are intentionally limited, while adult minis can be as fast as a full-size machine.' },
+      { q: 'Are mini electric dirt bikes street legal?', a: 'No. Mini electric dirt bikes are sold for off-road, private-land or OHV use only. None of the models in this guide have a street-legal path.' },
+    ],
+    cta: { text: 'Shop all electric dirt bikes', href: '/shop/' },
+  },
+  {
+    slug: 'how-much-do-electric-dirt-bikes-cost',
+    title: 'How Much Do Electric Dirt Bikes Cost? Full 2026 Price Guide',
+    metaTitle: 'Electric Dirt Bike Prices 2026',
+    date: '2026-12-25',
+    primaryKw: 'how much are electric dirt bikes',
+    metaDesc: 'How much do electric dirt bikes cost in 2026? From $229 kids\' bikes to $12,495 dual-sports — a full price breakdown by category from a US dealer.',
+    excerpt: 'Electric dirt bike prices range from $229 to $12,495. Here is what every price bracket buys you in 2026.',
+    intro: [
+      'Electric dirt bike prices run from a [Razor MX125](/product/razor-mx125/) at $229 to a [Zero FX](/product/zero-fx/) at $12,495. That is a huge range, and the right budget depends on who is riding, where, and how seriously. This guide breaks the market down by price bracket so you know exactly what your money buys.',
+      'All prices are estimates and may change due to import tariff conditions. We list what we actually sell — no imaginary bikes or best-case discounts.',
+    ],
+    sections: [
+      { h2: 'Under $500: kids\' starter bikes', paras: [
+        'The [Razor MX125](/product/razor-mx125/) at $229 and [Razor MX350](/product/razor-mx350/) at $389 are the entry point. These are kids\' bikes with 8-14 mph top speeds and lead-acid batteries that give 30-40 minutes of riding. They are toys in the best sense — simple, fun, and disposable when outgrown.',
+        'The [Razor MX500](/product/razor-mx500/) at $459 is the top of the Razor range at 15 mph and 36V. Good for older kids who are not ready for a real motocross bike.',
+      ] },
+      { h2: '$2,000–$4,000: serious youth and entry adult', paras: [
+        'This bracket is where real performance starts. The [GasGas MC-E 2](/product/gasgas-mc-e-2/) at $2,249 and [Altis Delta](/product/altis-delta/) at $2,799 open the range. The [Talaria Sting R MX4](/product/talaria-sting-r-mx4/) at $3,735, the [Sur-Ron Hyper Bee](/product/sur-ron-hyper-bee/) at $3,699 and the [KTM SX-E 3](/product/ktm-sx-e-3/) at $3,649 all sit here.',
+        'At this price you get lithium batteries, real suspension, 40-55 mph top speeds on the adult bikes, and build quality that lasts years rather than months. For most riders, this bracket represents the best value in electric dirt biking.',
+      ] },
+      { h2: '$4,000–$7,000: mid-range adult', paras: [
+        'The core of the adult market. The [Sur-Ron Light Bee X](/product/sur-ron-light-bee-x/) at $4,999 is the benchmark, with the [Talaria Sting MX5 Pro](/product/talaria-sting-mx5-pro/) at $4,800 and [Segway Xaber 300](/product/segway-xaber-300/) at $5,299 competing for the same buyer. The [Sur-Ron Ultra Bee HP](/product/sur-ron-ultra-bee-hp/) at $6,499 and [Talaria Sting XXX](/product/talaria-sting-xxx/) at $6,649 top this bracket.',
+        'These bikes offer 47-60 mph, 40-62 miles of range, and the choice between lightweight agility and full-size power.',
+      ] },
+      { h2: '$7,000–$12,500: performance and premium', paras: [
+        'The [Talaria Dragon](/product/talaria-dragon/) at $7,649, [Sur-Ron Storm Bee](/product/sur-ron-storm-bee/) at $8,499, [Stark Varg MX](/product/stark-varg-mx/) starting at $10,490 and [Zero FX](/product/zero-fx/) at $12,495 occupy this space. These are full-size machines with 68-85 mph top speeds and serious range.',
+        'At this price you are comparing with used gas motocross bikes, and the electric argument shifts from novelty to genuine capability.',
+      ] },
+      { h2: 'What is the best value?', paras: [
+        'For kids, the [Razor MX350](/product/razor-mx350/) at $389 is unbeatable. For adults, the $3,500-$5,000 bracket — the Talaria MX4, Sur-Ron Light Bee X and E-Ride Pro SS — offers the most riding per dollar. Beyond $7,000 you are paying for race-spec performance that most trail riders will never use.',
+        'Visit our [cheap electric dirt bikes](/shop/cheap-electric-dirt-bikes/) category for every model under $3,000.',
+      ] },
+    ],
+    faqs: [
+      { q: 'What is the cheapest electric dirt bike?', a: 'The Razor MX125 at $229. For an adult bike, the Altis Delta at $2,799 and Talaria MX3 are the cheapest options with real performance.' },
+      { q: 'Are electric dirt bikes more expensive than gas?', a: 'Up front, often yes — especially in the $5,000-$10,000 adult class. But running costs are far lower: no fuel, no oil changes, and minimal maintenance. Over a few years the total cost of ownership narrows significantly.' },
+      { q: 'Do electric dirt bikes hold their value?', a: 'The strongest brands do. Sur-Ron resale is particularly strong thanks to deep demand and the aftermarket. Razor bikes depreciate fast — they are outgrown rather than worn out.' },
+    ],
+    cta: { text: 'Shop all electric dirt bikes', href: '/shop/' },
+  },
+  {
+    slug: 'talaria-xxx-review',
+    title: 'Talaria XXX Review: Triple-X Performance Explained',
+    metaTitle: 'Talaria XXX Review 2026',
+    date: '2026-12-25',
+    primaryKw: 'talaria xxx top speed',
+    metaDesc: 'Talaria XXX review — 60 mph, 10.5 kW and a unique frame-spine battery at 132 lb. Honest specs, ride feel and who this aggressive Talaria suits.',
+    excerpt: 'The Talaria Sting XXX is Talaria at its most aggressive. 60 mph, 10.5 kW and 132 lb — here is the full review.',
+    intro: [
+      'The [Talaria Sting XXX](/product/talaria-sting-xxx/) is not trying to be an all-rounder. It is the most aggressive bike in the [Talaria](/brands/talaria/) range — 60 mph, 10.5 kW peak, and a unique frame-spine 60V battery that keeps the weight at just 132 lb. At $6,649 it sits between the mid-range Sting models and the full-size Dragon.',
+      'We sell the full Talaria range. This is our honest take on what the XXX does, who it suits, and where the limits are.',
+    ],
+    sections: [
+      { h2: 'The frame-spine battery', paras: [
+        'The defining feature of the XXX is its battery placement. Instead of a conventional box, the 60V pack runs through the frame spine, lowering the centre of gravity and improving balance. The result is a bike that feels lighter and more planted than the number on the scales suggests.',
+        'The trade-off is that the battery is not easily swappable. You cannot trailside-swap packs the way you can on a [Sur-Ron Light Bee X](/product/sur-ron-light-bee-x/). Plan your rides around the range, which sits at a claimed 55 miles.',
+      ] },
+      { h2: 'Speed and power delivery', paras: [
+        'The 10.5 kW peak motor pushes the XXX to 60 mph — faster than the [Talaria Sting R MX4](/product/talaria-sting-r-mx4/) at 53 mph and within striking distance of the [Talaria Dragon](/product/talaria-dragon/) at 70 mph. Power delivery is sharp and direct, which suits experienced riders on fast terrain.',
+        'Four ride modes let you dial it back for tighter trails. In the lower modes it is manageable, but this is not a beginner\'s bike — the power comes on fast and the compact frame demands confidence.',
+      ] },
+      { h2: 'Who the XXX suits', paras: [
+        'Aggressive riders who want speed and agility in a lightweight package. If you ride closed-course or fast open terrain and want more than a Light Bee X but do not want the weight of a Storm Bee or Dragon, the XXX fills that gap precisely.',
+        'If you ride primarily tight single-track, the [Talaria Sting MX5 Pro](/product/talaria-sting-mx5-pro/) at $4,800 and 55 mph may be the smarter buy — similar performance for less money, without the aggressive edge.',
+      ] },
+      { h2: 'XXX vs Sur-Ron Ultra Bee', paras: [
+        'The [Sur-Ron Ultra Bee HP](/product/sur-ron-ultra-bee-hp/) at $6,499 is the nearest competitor. It is heavier at 187 lb but carries a larger 74V/60Ah battery with more range. The XXX is 55 lb lighter and 4 mph faster. Choose the XXX for speed and agility, the Ultra Bee for range and the Sur-Ron aftermarket.',
+        'Both are off-road / OHV use only. Prices are estimates and may change due to import tariff conditions.',
+      ] },
+    ],
+    faqs: [
+      { q: 'How fast is the Talaria XXX?', a: 'Around 60 mph from its 10.5 kW peak motor. That makes it the fastest Sting model, behind only the full-size Talaria Dragon at 70 mph.' },
+      { q: 'What is the Talaria XXX battery?', a: 'A unique 60V frame-spine design that integrates the battery into the frame itself. It lowers the centre of gravity but means the battery is not easily swapped trailside.' },
+      { q: 'Is the Talaria XXX good for beginners?', a: 'No. The power delivery is sharp and the compact frame demands confidence. Beginners are better served by the Talaria MX3 or MX4, which offer more forgiving power in the lower modes.' },
+    ],
+    cta: { text: 'Shop the Talaria XXX', href: '/product/talaria-sting-xxx/' },
+  },
+  {
+    slug: 'how-long-does-electric-dirt-bike-battery-last',
+    title: 'How Long Does an Electric Dirt Bike Battery Last?',
+    metaTitle: 'Electric Dirt Bike Battery Life',
+    date: '2026-12-25',
+    primaryKw: 'electric dirt bike battery',
+    metaDesc: 'How long does an electric dirt bike battery last? Real-world range per charge and total lifespan explained — with tips to make yours last longer.',
+    excerpt: 'Electric dirt bike batteries last 1-3 hours per charge and 3-5 years total. Here is what affects both numbers and how to get the most from yours.',
+    intro: [
+      '"How long does the battery last?" is the first question every buyer asks, and the answer is two numbers: how long per charge (range), and how many years before you need a new pack (lifespan). Both depend on the bike, the rider, and the care.',
+      'This guide covers realistic range expectations, what affects total lifespan, and the charging habits that make the biggest difference. For battery maintenance basics, see our [maintenance and battery care guide](/blog/electric-dirt-bike-maintenance-and-battery-care/).',
+    ],
+    sections: [
+      { h2: 'Range per charge: what to expect', paras: [
+        'Manufacturers quote range in ideal conditions — flat terrain, moderate speed, light rider. Real-world range is typically 60-80% of the claimed figure. A [Sur-Ron Light Bee X](/product/sur-ron-light-bee-x/) claiming 40 miles will give most riders 25-35 miles of mixed trail riding.',
+        'Heavier riders, steep hills, aggressive throttle use and cold weather all reduce range. The biggest factor is riding style — a rider who stays in the lower modes and rolls the throttle gently will get significantly more miles than one who rides wide open in the top mode.',
+      ] },
+      { h2: 'Range by bike class', paras: [
+        'Kids\' bikes like the [Razor MX350](/product/razor-mx350/) give 30-40 minutes of continuous riding — enough for a backyard session. Youth motocross bikes like the [KTM SX-E 3](/product/ktm-sx-e-3/) manage about 2 hours of track riding.',
+        'Adult lightweight bikes — the [Sur-Ron Light Bee X](/product/sur-ron-light-bee-x/), [Talaria Sting R MX4](/product/talaria-sting-r-mx4/) — deliver 25-50 miles depending on terrain. Full-size machines like the [Talaria Dragon](/product/talaria-dragon/) and [Zero FX](/product/zero-fx/) push 70-90+ miles in the right conditions.',
+      ] },
+      { h2: 'Total battery lifespan', paras: [
+        'A lithium battery pack in an electric dirt bike typically lasts 500-1,000 charge cycles before capacity drops noticeably — roughly 3-5 years for a rider who charges once or twice a week. After that the pack still works, but range may be 70-80% of what it was when new.',
+        'Lead-acid batteries in budget bikes like the Razor range last 1-2 years and around 200-300 cycles. They are cheaper to replace but need replacing more often.',
+      ] },
+      { h2: 'What shortens battery life', paras: [
+        'The habits that age a pack fastest: leaving it on the charger for days, storing it fully drained or fully charged for long periods, charging immediately after a hot ride, and using a charger not rated for the pack. Avoid these and your battery will outlast the average.',
+        'Heat is the silent killer. Charging or storing a pack in a hot garage during summer degrades cells faster than you would expect. A cool, dry indoor space makes a real difference over a few years.',
+      ] },
+      { h2: 'When to replace or upgrade', paras: [
+        'If your range has dropped noticeably — say 30% or more from new — the pack is reaching end of life. At that point you can replace it with an OEM pack to restore original performance, or upgrade to a higher-capacity aftermarket pack for even more range.',
+        'See our [batteries & chargers](/parts-accessories/batteries-chargers/) range for replacement and upgrade options across all brands.',
+      ] },
+    ],
+    faqs: [
+      { q: 'How far can an electric dirt bike go on one charge?', a: 'It depends on the bike. Kids\' bikes run 30-40 minutes. Adult lightweight bikes like the Sur-Ron Light Bee X manage 25-40 miles. Full-size machines can exceed 70 miles in the right conditions.' },
+      { q: 'How many years does an electric dirt bike battery last?', a: 'Lithium packs typically last 3-5 years or 500-1,000 charge cycles for a regular rider. Lead-acid batteries in budget bikes last 1-2 years.' },
+      { q: 'Can I replace the battery on an electric dirt bike?', a: 'Yes. Most models have replaceable battery packs. Some, like the Sur-Ron Light Bee X, also have aftermarket upgrade packs available for more range and power.' },
+    ],
+    cta: { text: 'Shop batteries & chargers', href: '/parts-accessories/batteries-chargers/' },
+  },
+  {
+    slug: 'ktm-freeride-exc-review',
+    title: 'KTM Freeride E-XC Review: The Full-Size Electric Trail Bike',
+    metaTitle: 'KTM Freeride E-XC Review 2026',
+    date: '2026-12-25',
+    primaryKw: 'ktm freeride e-xc',
+    metaDesc: 'KTM Freeride E-XC review — 19.2 kW, 5.5 kWh battery and WP suspension at $11,499. Honest specs and ride assessment from a US dealer.',
+    excerpt: 'The KTM Freeride E-XC is a full-size electric trail bike with KTM\'s factory suspension and build quality. Here is our honest review.',
+    intro: [
+      'The [KTM Freeride E-XC](/product/ktm-freeride-exc/) is what happens when a major motocross manufacturer builds an electric trail bike without compromise. At $11,499 it is expensive, but it comes with 19.2 kW of power, a 5.5 kWh battery, WP XPLOR suspension and the build quality [KTM](/brands/ktm/) is known for.',
+      'This is not a lightweight e-bike pretending to be a dirt bike. It is a 247 lb full-size trail machine that happens to be electric. Here is our honest assessment.',
+    ],
+    sections: [
+      { h2: 'Power and performance', paras: [
+        'The 19.2 kW motor delivers smooth, strong power that feels natural to anyone who has ridden a gas KTM. Top speed sits around 50 mph, which sounds modest next to the numbers some lighter bikes claim, but the power delivery is refined in a way that raw specs do not capture.',
+        'Three ride modes let you dial the power from gentle to aggressive. In the lowest mode it is surprisingly manageable for a bike with this much motor, which makes it more versatile than the peak numbers suggest.',
+      ] },
+      { h2: 'Battery and range', paras: [
+        'The 5.5 kWh battery delivers 2-3 hours of trail riding depending on terrain and throttle use. That is genuine usable range for a day\'s riding in most trail scenarios. The pack charges from empty in about 80 minutes on the included charger.',
+        'For comparison, the [Sur-Ron Light Bee X](/product/sur-ron-light-bee-x/) carries roughly a 2.5 kWh pack and the [Talaria Dragon](/product/talaria-dragon/) around 5.1 kWh. The KTM\'s battery sits at the top of the class.',
+      ] },
+      { h2: 'Suspension and build quality', paras: [
+        'WP XPLOR 48 mm forks and a WP XPLOR PDS rear shock — the same suspension family KTM fits to its gas enduro bikes. This is not cost-engineered afterthought suspension. It handles rocks, roots and jumps the way a $11,000+ bike should.',
+        'The frame, brakes and finishing are KTM-quality throughout. If you have ridden a gas KTM EXC, the Freeride feels like the same bike without the engine noise.',
+      ] },
+      { h2: 'Who it suits', paras: [
+        'Experienced trail riders who want a factory-quality electric option without compromise. Riders stepping up from a Sur-Ron or Talaria who want a bigger, more capable machine for serious trail riding. And riders who value KTM\'s dealer network and factory support.',
+        'It is not for budget-conscious buyers — the [Sur-Ron Ultra Bee HP](/product/sur-ron-ultra-bee-hp/) at $6,499 and the [Talaria Dragon](/product/talaria-dragon/) at $7,649 offer strong performance for half the price, albeit without the KTM badge and suspension.',
+      ] },
+      { h2: 'The price question', paras: [
+        'At $11,499 the Freeride is a premium product. What you are paying for is factory WP suspension, KTM build quality, a large 5.5 kWh battery, and the support network of a major manufacturer. Whether that justifies nearly double the price of a Talaria Dragon is a personal question.',
+        'If factory quality and suspension matter to you — and on rough trails they genuinely do — the Freeride earns its price. If you are primarily riding smooth trails and want value, the lighter, cheaper options in the class are hard to argue against. All bikes are off-road / OHV use only.',
+      ] },
+    ],
+    faqs: [
+      { q: 'How fast is the KTM Freeride E-XC?', a: 'Around 50 mph. The focus is on trail-riding capability rather than top speed — the power delivery and suspension are what set it apart, not the peak number.' },
+      { q: 'How long does the KTM Freeride battery last?', a: 'The 5.5 kWh pack delivers 2-3 hours of trail riding. Full charge takes about 80 minutes on the included charger.' },
+      { q: 'Is the KTM Freeride E-XC street legal?', a: 'No. The Freeride E-XC is an off-road / OHV bike. KTM does not currently offer a street-legal electric model in the US.' },
+    ],
+    cta: { text: 'Shop KTM electric dirt bikes', href: '/brands/ktm/' },
+  },
+  {
+    slug: 'sur-ron-upgrades-complete-guide',
+    title: 'Sur-Ron Upgrades: Complete Mod Guide for Light Bee X and Ultra Bee',
+    metaTitle: 'Sur-Ron Upgrades & Mods Guide',
+    date: '2026-12-25',
+    primaryKw: 'surron upgrades',
+    metaDesc: 'Complete Sur-Ron upgrade guide for the Light Bee X and Ultra Bee — batteries, controllers, suspension, tyres and more. What to buy first and what to skip.',
+    excerpt: 'The Sur-Ron has the deepest aftermarket in electric dirt biking. Here is what to upgrade first, what to skip, and where the money is best spent.',
+    intro: [
+      'The [Sur-Ron Light Bee X](/product/sur-ron-light-bee-x/) has the deepest aftermarket of any electric dirt bike. Batteries, controllers, suspension, wheels, brakes, plastics — the ecosystem rivals gas bikes that have been around for decades. The [Ultra Bee HP](/product/sur-ron-ultra-bee-hp/) is catching up. This guide covers what to upgrade first, what to skip, and where your money goes furthest.',
+      'We sell both bikes and stock parts across our [parts & accessories](/parts-accessories/) range. This is the upgrade path we recommend based on what actually improves the riding experience.',
+    ],
+    sections: [
+      { h2: 'Upgrade order: what to buy first', paras: [
+        'The order matters more than the parts themselves. We recommend: tyres first, then suspension, then battery, then controller. The logic is simple — tyres and suspension improve every single ride immediately, while a battery and controller add speed and range that you need the grip and handling to use safely.',
+        'Riders who jump straight to a 72V battery and EBMX controller without upgrading the suspension and tyres end up with a bike that is too fast for its chassis. Spend the first $500-$800 on rubber and damping, then chase power.',
+      ] },
+      { h2: 'Tyres', paras: [
+        'The stock tyres on the Light Bee X are adequate, but a set of proper knobby off-road tyres transforms the bike on loose terrain. Expect to spend $80-$150 for a pair. This is the cheapest and most impactful single upgrade you can make.',
+        'Match the tyre compound to your terrain — softer for hard-pack and rocks, harder for mud and sand. See our [tyres & wheels](/parts-accessories/tyres-wheels/) section for options that fit.',
+      ] },
+      { h2: 'Suspension', paras: [
+        'The stock forks and rear shock are fine for light trail riding, but stiffer riders or more aggressive riding quickly exposes their limits. Aftermarket forks and a rear shock from a Sur-Ron specialist, or repurposed from a small motocross bike, dramatically improve confidence at speed.',
+        'Budget $400-$1,200 for a meaningful suspension upgrade. This is where the riding experience jumps from "fun toy" to "genuine trail bike."',
+      ] },
+      { h2: 'Battery upgrades', paras: [
+        'The stock 72V/35Ah pack in the Light Bee X is good for 25-35 miles. A higher-capacity pack from Chi Battery Systems, eWatt or DHS can push that to 40-60 miles and deliver more sustained power. See our [Sur-Ron battery upgrade guide](/blog/sur-ron-battery-upgrade-guide/) for the full breakdown.',
+        'A second stock battery for trailside swaps is the simplest range solution if you do not want to change the electrical system. We stock replacement packs in our [batteries & chargers](/parts-accessories/batteries-chargers/) range.',
+      ] },
+      { h2: 'Controllers', paras: [
+        'An aftermarket controller — EBMX is the most common — unlocks higher peak power, better throttle mapping and more configurable modes. Paired with a higher-capacity battery, it can push the Light Bee X well past 60 mph.',
+        'This is the last upgrade in our recommended order because it only makes sense once the suspension and tyres can handle the extra speed. Budget $400-$1,000 depending on the controller.',
+      ] },
+      { h2: 'What to skip', paras: [
+        'Aesthetic mods like custom plastics and graphics look good but add nothing to performance. Cheap eBay controllers with no brand backing are a risk at speed. And full custom builds that exceed $3,000 in parts can approach the cost of a new, faster bike — at which point stepping up to an [Ultra Bee HP](/product/sur-ron-ultra-bee-hp/) or [Talaria Dragon](/product/talaria-dragon/) makes more sense.',
+        'Upgrade the bike you have until the upgrades cost more than the jump to the next bike. That is the practical ceiling for modding.',
+      ] },
+    ],
+    faqs: [
+      { q: 'What is the best first upgrade for a Sur-Ron?', a: 'Tyres. A set of proper off-road knobby tyres costs $80-$150 and transforms grip and confidence on every ride. Suspension is next.' },
+      { q: 'How much does it cost to fully upgrade a Sur-Ron?', a: 'A full upgrade path — tyres, suspension, battery and controller — typically runs $2,000-$4,000 depending on brands and spec. Beyond that, stepping up to a more capable bike becomes the smarter move.' },
+      { q: 'Can you upgrade a Sur-Ron Ultra Bee?', a: 'Yes. The Ultra Bee aftermarket is growing, with battery, suspension and controller options available. It is not as deep as the Light Bee X ecosystem yet, but the most impactful upgrades — tyres and suspension — are well supported.' },
+    ],
+    cta: { text: 'Shop Sur-Ron parts & accessories', href: '/parts-accessories/' },
+  },
+  {
+    slug: 'how-fast-does-talaria-x3-go',
+    title: 'How Fast Does the Talaria X3 Go? All Variants Tested',
+    metaTitle: 'Talaria X3 Top Speed Explained',
+    date: '2026-12-25',
+    primaryKw: 'how fast does a talaria x3 go',
+    metaDesc: 'How fast does the Talaria X3 go? Around 53 mph stock. Full breakdown of top speed, ride modes and what affects real-world speed.',
+    excerpt: 'The Talaria X3 hits around 53 mph in stock form. Here is what that means in practice and what affects the number.',
+    intro: [
+      'The [Talaria X3](/product/talaria-x3/) is one of the most popular electric dirt bikes in the mid-range, and "how fast does it go?" is the first question every buyer asks. The short answer is around 53 mph stock. The longer answer depends on rider weight, terrain, battery charge and ride mode.',
+      'Here is the full breakdown from a dealer that sells the bike and has seen real-world numbers across different conditions.',
+    ],
+    sections: [
+      { h2: 'Stock top speed', paras: [
+        'The Talaria X3 is rated at approximately 53 mph from its 8 kW peak motor and 40 Ah frame-distributed battery. That figure assumes a rider of average weight on flat ground with a full charge in the top ride mode.',
+        'Heavier riders, uphill grades and low battery will reduce that number. A 200+ lb rider on mixed terrain will typically see 45-48 mph at peak. This is normal for any electric dirt bike — quoted top speeds are best-case numbers.',
+      ] },
+      { h2: 'Ride modes and how they affect speed', paras: [
+        'The X3 has four ride modes that limit power output. The lowest mode caps the bike at walking pace — useful for loading on a truck or for a newer rider building confidence. Each step up adds more speed and throttle response.',
+        'In the top mode you get the full 53 mph and all 8 kW of peak power. Most riders spend their time in mode 3 for trail riding and switch to mode 4 on open terrain where the extra speed is usable.',
+      ] },
+      { h2: 'X3 vs other Talaria models', paras: [
+        'The [Talaria Sting R MX4](/product/talaria-sting-r-mx4/) also hits 53 mph with 8 kW, but the X3 is lighter at around 121 lb. The [Talaria Sting MX5 Pro](/product/talaria-sting-mx5-pro/) pushes to 55 mph with its 72V battery. The [Talaria Sting XXX](/product/talaria-sting-xxx/) reaches 60 mph from 10.5 kW.',
+        'If 53 mph feels like it is not enough, the MX5 Pro is the natural step up in the [Talaria](/brands/talaria/) range. If 53 mph is plenty — and for most trail riding it is — the X3 offers that speed at a lighter weight.',
+      ] },
+      { h2: 'Can you make it faster?', paras: [
+        'The aftermarket for the Talaria X3 is growing but not as deep as the [Sur-Ron Light Bee X](/product/sur-ron-light-bee-x/) ecosystem. A controller swap or battery upgrade can add speed, but the gains are more modest than what a Sur-Ron achieves with the same investment.',
+        'Our honest advice: buy the X3 for what it does stock, not as a project platform. If you want 60+ mph, the [Talaria XXX](/product/talaria-sting-xxx/) at $6,649 delivers that from the factory. Both are off-road / OHV use only.',
+      ] },
+    ],
+    faqs: [
+      { q: 'How fast is the Talaria X3?', a: 'Around 53 mph in stock form in the top ride mode with a full charge. Real-world speed depends on rider weight, terrain and battery level.' },
+      { q: 'Is the Talaria X3 fast enough for trails?', a: 'Yes. 53 mph is more than enough for the vast majority of trail riding. Most riders spend most of their time below 40 mph on trails, where the X3\'s low weight and handling matter more than top speed.' },
+      { q: 'Is the Talaria X3 street legal?', a: 'No. The Talaria X3 is sold for off-road, private-land or OHV use only. It has no lights, mirrors or street-legal certification.' },
+    ],
+    cta: { text: 'Shop the Talaria X3', href: '/product/talaria-x3/' },
+  },
+  {
+    slug: 'cheapest-sur-ron',
+    title: 'What Is the Cheapest Sur-Ron? Every Model Compared by Price',
+    metaTitle: 'Cheapest Sur-Ron Models 2026',
+    date: '2026-12-25',
+    primaryKw: 'what is the cheapest surron',
+    metaDesc: 'What is the cheapest Sur-Ron? The Hyper Bee starts at $3,699. Full price comparison of every Sur-Ron model in 2026 from an authorized US dealer.',
+    excerpt: 'The cheapest Sur-Ron is the Hyper Bee at $3,699. Here is every model ranked by price with honest buying advice.',
+    intro: [
+      'Sur-Ron is the most recognized name in electric dirt bikes, but the range spans $3,699 to $8,499. If you want to ride a [Sur-Ron](/brands/sur-ron/) without spending Light Bee X money, here is every model ranked by price with honest advice on which is worth the entry.',
+      'All prices are estimates and may change due to import tariff conditions. We are an authorized Sur-Ron dealer and stock every model listed.',
+    ],
+    sections: [
+      { h2: 'Sur-Ron Hyper Bee — $3,699 (cheapest)', paras: [
+        'The [Sur-Ron Hyper Bee](/product/sur-ron-hyper-bee/) is the lightest and cheapest Sur-Ron: 86 lb, 8 kW peak, 50 mph and a 58V/22.5 Ah battery. At $3,699 it undercuts the Light Bee X by $1,300 while actually hitting a higher top speed.',
+        'The trade-off is a smaller battery (less range per charge) and a compact frame that suits lighter or smaller riders best. For teenagers, smaller adults or anyone who values the lightest possible weight, the Hyper Bee is a genuine bargain and not a lesser product.',
+      ] },
+      { h2: 'Sur-Ron Light Bee L1e — $4,500', paras: [
+        'The [Sur-Ron Light Bee L1e](/product/sur-ron-light-bee-l1e/) is the only Sur-Ron with a potential street-legal path. It is an L1e-homologated Light Bee with lights, mirrors and a 28 mph limit. At $4,500 it is priced between the Hyper Bee and the Light Bee X.',
+        'State rules on L1e registration vary widely. This is not "street legal everywhere" — check your state\'s specific requirements before buying for road use. California Vehicle Code Section 436.1 applies to OHV use.',
+      ] },
+      { h2: 'Sur-Ron Light Bee X — $4,999', paras: [
+        'The [Sur-Ron Light Bee X](/product/sur-ron-light-bee-x/) is the benchmark: 110 lb, 10 kW, 72V/35Ah, 47 mph and the deepest aftermarket in the class. At $4,999 it is not the cheapest, but it is the most popular for a reason — the combination of weight, power, upgradability and resale makes it the best all-round buy in the range.',
+      ] },
+      { h2: 'Sur-Ron Ultra Bee HP — $6,499', paras: [
+        'The [Sur-Ron Ultra Bee HP](/product/sur-ron-ultra-bee-hp/) is a step up: 187 lb, 21 kW HairPin motor, 74V/60Ah, 56 mph. Full-size ergonomics and more range make it the choice for bigger riders and open terrain.',
+      ] },
+      { h2: 'Sur-Ron Ultra Bee MX — $6,799', paras: [
+        'The [Sur-Ron Ultra Bee MX](/product/sur-ron-ultra-bee-mx/) is the closed-course motocross variant of the Ultra Bee at $6,799 — stiffer suspension and no compromise for trail comfort.',
+      ] },
+      { h2: 'Sur-Ron Storm Bee — $8,499 (most expensive)', paras: [
+        'The [Sur-Ron Storm Bee](/product/sur-ron-storm-bee/) is the full-size flagship: 265 lb, 22.5 kW, 84V/55Ah, 68 mph. At $8,499 it competes with used gas MX bikes. It is a serious machine for closed-course racing, not a trail toy.',
+      ] },
+      { h2: 'Which to buy on a budget', paras: [
+        'If budget is the priority, the [Hyper Bee](/product/sur-ron-hyper-bee/) at $3,699 is the entry point and genuinely fun to ride. If you can stretch to $4,999, the Light Bee X\'s deeper aftermarket and stronger resale make it the better long-term buy. The $1,300 gap narrows over time thanks to the Light Bee X holding its value better.',
+        'If even the Hyper Bee is too much, consider the [Talaria Sting R MX4](/product/talaria-sting-r-mx4/) at $3,735 — not a Sur-Ron, but competitive performance at a similar price from a brand we also carry.',
+      ] },
+    ],
+    faqs: [
+      { q: 'What is the cheapest Sur-Ron?', a: 'The Sur-Ron Hyper Bee at $3,699. It is 86 lb, 50 mph and the lightest Sur-Ron made.' },
+      { q: 'Is the Sur-Ron Hyper Bee worth buying?', a: 'Yes. It is a genuinely good bike, not a cut-price compromise. For lighter riders and those who value low weight above all, it may actually be the best Sur-Ron in the range.' },
+      { q: 'Sur-Ron Hyper Bee vs Light Bee X — which is better?', a: 'The Light Bee X has a bigger battery, more range and a deeper aftermarket. The Hyper Bee is lighter, faster and $1,300 cheaper. If you plan to modify heavily, the Light Bee X. If you want the lightest ride for the least money, the Hyper Bee.' },
+    ],
+    cta: { text: 'Shop Sur-Ron bikes', href: '/brands/sur-ron/' },
+  },
+  {
+    slug: 'is-talaria-x3-street-legal',
+    title: 'Is the Talaria X3 Street Legal? The Honest Answer',
+    metaTitle: 'Is the Talaria X3 Street Legal?',
+    date: '2026-12-25',
+    primaryKw: 'is the talaria x3 street legal',
+    metaDesc: 'Is the Talaria X3 street legal? No — it is sold for off-road and OHV use only. Here is what that means and what your options are.',
+    excerpt: 'The Talaria X3 is not street legal. Here is the honest explanation and what riders need to know about riding one legally.',
+    intro: [
+      'The short answer: no. The [Talaria X3](/product/talaria-x3/) is sold for off-road, private-land and OHV use only. It has no DOT lights, no mirrors, no VIN plate and no federal certification for road use. Riding one on public roads is illegal in every US state without specific certification that the X3 does not carry.',
+      'This is not a loophole situation — this is a bike designed for trails, tracks and private property. Here is what that means in practice and what your options are if street legality matters to you.',
+    ],
+    sections: [
+      { h2: 'Why the X3 is not street legal', paras: [
+        'Street-legal motorcycles and mopeds in the US must meet federal motor vehicle safety standards (FMVSS) covering headlights, tail lights, turn signals, mirrors, brakes, tyres, reflectors and a VIN. The Talaria X3 meets none of these requirements.',
+        'Some sellers advertise "street-legal kits" — bolt-on lights and mirrors. Adding these does not make the X3 street legal. The bike itself lacks the federal certification, and lights alone do not create it. We will not sell a customer something they cannot legally use as advertised.',
+      ] },
+      { h2: 'Where you can legally ride the X3', paras: [
+        'Private land with the owner\'s permission, OHV-designated trails and areas with appropriate registration, and closed-course tracks. Many states offer OHV registration for off-road-only vehicles — check your state\'s specific process.',
+        'In California, California Vehicle Code Section 436.1 defines the OHV registration path. Other states have their own frameworks. We are happy to point you at the right resource for your state if you [contact us](/contact/).',
+      ] },
+      { h2: 'What if street legality matters?', paras: [
+        'If you need to ride on public roads, the [Sur-Ron Light Bee L1e](/product/sur-ron-light-bee-l1e/) at $4,500 offers an L1e-homologation path with factory lights, mirrors and a 28 mph speed limit. State acceptance of L1e varies, so check your state\'s rules.',
+        'For a fully street-legal electric option, the [Zero FX](/product/zero-fx/) at $12,495 is a dual-sport with full DOT certification. It is a different class of bike at a different price, but it is the only electric dirt bike in our range with a straightforward street-legal path.',
+      ] },
+      { h2: 'The honest bottom line', paras: [
+        'The Talaria X3 is a fantastic trail bike. It is not a street bike, and no amount of bolt-on accessories changes that. If you buy it knowing it is off-road only and ride it on trails, private land or OHV areas, it is one of the best values in the class. If you need to ride on public roads, it is the wrong bike.',
+        'We would rather lose a sale than sell you something that gets you a ticket. See our [street-legal electric bikes](/shop/street-legal-electric-bikes/) category for models that offer a road-use path.',
+      ] },
+    ],
+    faqs: [
+      { q: 'Can you make a Talaria X3 street legal?', a: 'No. Adding lights and mirrors does not create the federal certification required for road use. The X3 is designed and sold for off-road use only.' },
+      { q: 'Can I ride a Talaria X3 on OHV trails?', a: 'Yes, with appropriate OHV registration in your state. Many states offer a registration path for off-road-only vehicles. Check your state\'s specific requirements.' },
+      { q: 'What is the cheapest street-legal electric dirt bike?', a: 'The Sur-Ron Light Bee L1e at $4,500 offers an L1e-homologation path, though state acceptance varies. The Zero FX at $12,495 has full DOT street-legal certification.' },
+    ],
+    cta: { text: 'Shop street-legal electric bikes', href: '/shop/street-legal-electric-bikes/' },
+  },
+  {
+    slug: 'electric-dirt-bike-battery-life-tips',
+    title: 'How to Make Your Electric Dirt Bike Battery Last Longer',
+    metaTitle: 'Electric Dirt Bike Battery Tips',
+    date: '2026-12-25',
+    primaryKw: 'electric dirt bike battery',
+    metaDesc: 'How to make your electric dirt bike battery last longer — charging habits, storage tips and the mistakes that kill packs early. Practical advice from a US dealer.',
+    excerpt: 'The right charging and storage habits can double the useful life of your electric dirt bike battery. Here are the ones that actually matter.',
+    intro: [
+      'Your battery is the most expensive single component on your electric dirt bike, and how you charge and store it has more impact on its lifespan than how hard you ride. The difference between good habits and bad ones can be two or three extra years of strong performance.',
+      'This guide covers the practical habits that actually matter — not lab-perfect theory, but what works for riders who keep their bikes in a garage and ride on weekends. For the full maintenance picture, see our [maintenance and battery care guide](/blog/electric-dirt-bike-maintenance-and-battery-care/).',
+    ],
+    sections: [
+      { h2: 'Charge to 80%, not 100%', paras: [
+        'Lithium cells last longest when they spend most of their life between 20% and 80% charge. Charging to 100% before every ride is not harmful in the short term, but doing it routinely ages the cells faster than stopping at 80%. If your charger does not have an 80% setting, unplug when the charge indicator shows near-full.',
+        'The exception: charge to 100% before a long ride where you need every mile. Occasional full charges are fine. The habit that hurts is leaving it at 100% for days between rides.',
+      ] },
+      { h2: 'Do not store it empty', paras: [
+        'A lithium battery left fully discharged for weeks can suffer permanent capacity loss. If you are not riding for a while, store the pack at 40-60% charge and check it every few weeks. Top up if it has drifted below 30%.',
+        'This is the single most common mistake we see. Riders finish a season, park the bike with a dead battery, and come back in spring to a pack that holds 20% less charge than it did. Prevention is free.',
+      ] },
+      { h2: 'Let it cool before charging', paras: [
+        'After a hard ride, the battery is warm. Charging a hot pack degrades cells faster than charging a cool one. Wait 15-30 minutes after riding before plugging in — long enough for the pack to cool to roughly room temperature.',
+        'The same applies to charging in a hot space. A garage in summer heat is not ideal. If you can charge indoors in a cool, ventilated room, the cells will thank you over the years.',
+      ] },
+      { h2: 'Use the right charger', paras: [
+        'Always use the charger that came with the bike, or one rated for the same voltage and chemistry. A charger meant for a different voltage or cell type can overcharge individual cells, which is both a performance and a safety issue.',
+        'If you need a replacement or faster charger, see our [batteries & chargers](/parts-accessories/batteries-chargers/) range for options matched to your bike.',
+      ] },
+      { h2: 'Avoid extremes of temperature', paras: [
+        'Lithium cells degrade faster in sustained heat and lose temporary capacity in cold. Store the bike and battery in a temperature-stable space — a cool, dry garage or indoors. Avoid leaving it in direct sun or in a freezing shed over winter.',
+        'If you ride in cold weather, expect 10-20% less range per charge. That range comes back when the pack warms up — it is a temporary effect, not damage.',
+      ] },
+    ],
+    faqs: [
+      { q: 'Should I charge my electric dirt bike after every ride?', a: 'Yes, unless the battery is still above 60%. Letting it sit at low charge ages the cells. Charge after riding, but let the pack cool first and try to stop at 80% for daily use.' },
+      { q: 'Does cold weather damage electric dirt bike batteries?', a: 'Cold reduces temporary range but does not cause permanent damage during riding. The real risk is storing a battery in freezing temperatures for weeks — store it indoors if possible.' },
+      { q: 'How often should I fully charge the battery?', a: 'Only when you need the full range for a long ride. For daily use, charging to 80% and riding down to 20% is gentler on the cells and extends the pack\'s useful life by years.' },
+    ],
+    cta: { text: 'Shop batteries & chargers', href: '/parts-accessories/batteries-chargers/' },
+  },
+  {
+    slug: 'best-fast-chargers-surron-talaria',
+    title: 'Best Fast Chargers for Sur-Ron and Talaria Electric Bikes',
+    metaTitle: 'Best Sur-Ron & Talaria Chargers',
+    date: '2026-12-25',
+    primaryKw: 'surron charger',
+    metaDesc: 'Best fast chargers for Sur-Ron and Talaria electric dirt bikes — charge times, compatibility and which charger fits your bike. From a US dealer.',
+    excerpt: 'The stock charger takes 4-6 hours. A fast charger cuts that to 1-2 hours. Here is what to buy and what to watch for.',
+    intro: [
+      'The stock charger that ships with most [Sur-Ron](/brands/sur-ron/) and [Talaria](/brands/talaria/) bikes is a slow charger by design — it takes 4-6 hours to fill the pack from empty. That is fine for overnight charging, but if you ride multiple sessions in a day or want to top up between laps, a fast charger makes a real difference.',
+      'This guide covers what to look for in a fast charger, charge times by bike, and compatibility — so you buy the right charger the first time. Browse our [batteries & chargers](/parts-accessories/batteries-chargers/) range for options.',
+    ],
+    sections: [
+      { h2: 'Stock charger vs fast charger', paras: [
+        'Stock chargers typically charge at 3-5 amps. A fast charger pushes 10-20 amps, cutting charge time from 4-6 hours to 1-2 hours. The trade-off is heat — faster charging generates more heat in the cells, which is why most riders use a fast charger for top-ups and the stock charger for overnight fills.',
+        'A fast charger does not damage the battery when used correctly. Modern lithium packs with a proper BMS handle fast charging safely. The concern is sustained heat over many cycles, which is why alternating between fast and slow charging is the balanced approach.',
+      ] },
+      { h2: 'Charge times by bike', paras: [
+        'The [Sur-Ron Light Bee X](/product/sur-ron-light-bee-x/) with its 72V/35Ah pack: stock charger around 4-5 hours, fast charger (15A) around 2 hours. The [Sur-Ron Ultra Bee HP](/product/sur-ron-ultra-bee-hp/) with its 74V/60Ah pack: stock charger around 6 hours, fast charger around 3 hours.',
+        'The [Talaria Sting R MX4](/product/talaria-sting-r-mx4/) with its 60V/45Ah pack: stock charger around 5 hours, fast charger around 2.5 hours. Larger packs like the [Talaria Dragon](/product/talaria-dragon/) at 88V/58.5Ah take proportionally longer.',
+      ] },
+      { h2: 'What to look for', paras: [
+        'Match the charger voltage to your battery voltage exactly — a 72V charger on a 60V pack is dangerous. Check the connector type matches your bike or that an adapter is included. And buy from a reputable brand with overcurrent and overvoltage protection built in.',
+        'Cheap chargers without proper protection are not worth the savings. A BMS protects the battery from the worst-case scenario, but a good charger prevents the BMS from ever needing to intervene.',
+      ] },
+      { h2: 'Our recommendations', paras: [
+        'For Sur-Ron Light Bee X owners, a 72V/10A charger is the practical sweet spot — fast enough to be useful, not so fast that heat becomes a concern for the stock pack. For riders with aftermarket high-capacity packs, a 72V/15A or 72V/20A charger is appropriate.',
+        'For Talaria owners, match the charger to your specific battery voltage and check compatibility before ordering. If you are unsure which charger fits your bike, [contact us](/contact/) and we will match it for you.',
+      ] },
+    ],
+    faqs: [
+      { q: 'Will a fast charger damage my Sur-Ron battery?', a: 'No, when used correctly. Modern lithium packs with a proper BMS handle fast charging safely. For best battery longevity, alternate between fast charging for top-ups and the stock charger for overnight fills.' },
+      { q: 'How fast can I charge a Sur-Ron Light Bee X?', a: 'With a 15A fast charger, about 2 hours from empty. The stock charger takes 4-5 hours. A 10A charger splits the difference at about 3 hours.' },
+      { q: 'Can I use a Sur-Ron charger on a Talaria?', a: 'Only if the voltage matches exactly. A 72V Sur-Ron charger works on a 72V Talaria pack, but a 60V Talaria needs a 60V charger. Never use a charger rated for a different voltage than your battery.' },
+    ],
+    cta: { text: 'Shop batteries & chargers', href: '/parts-accessories/batteries-chargers/' },
+  },
 ]
 
 // ----------------------------------------------------------------------------
