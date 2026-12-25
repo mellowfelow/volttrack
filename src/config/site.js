@@ -70,11 +70,11 @@ export const PAYMENT_METHODS = [
   {
     id: 'credit-card',
     label: 'Credit Card',
-    hint: 'We send you a secure payment link by email after confirming your order.',
-    opening: 'Click the secure link below to pay {amount} by credit or debit card.',
-    closing: 'You will receive a confirmation email once your payment is processed. Contact us if the link has expired.',
+    hint: 'We create a secure payment link for your order and email it to you.',
+    opening: 'Use the secure link below to pay {amount} by credit or debit card.',
+    closing: 'Once your payment goes through you will receive a confirmation email. Each link is single-use — contact us if you need a new one.',
     fields: [
-      { label: 'Secure payment link', required: true },
+      { label: 'Payment link URL', required: true },
     ],
   },
   {

@@ -5,6 +5,7 @@ export default function AnnounceBar() {
     SITE.freeShippingText,
     `Save ${Math.round(SITE.cryptoDiscount * 100)}% with Crypto`,
     SITE.financing,
+    `Call Us: ${SITE.phoneDisplay}`,
     'Authorized US Dealer',
   ]
   return (

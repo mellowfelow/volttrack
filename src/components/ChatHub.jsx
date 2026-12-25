@@ -71,7 +71,7 @@ export default function ChatHub() {
   if (onAdmin) return null
 
   const waHref = waChannel
-    ? `https://wa.me/${waChannel.value.replace(/[^0-9]/g, '')}`
+    ? `https://wa.me/${waChannel.value.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(`[${SITE.name}] Hi, I have a question about `)}`
     : null
 
   return (

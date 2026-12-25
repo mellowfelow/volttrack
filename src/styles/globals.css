@@ -190,6 +190,15 @@ p{margin:0 0 1em}
 .chat-menu{position:absolute;right:0;bottom:68px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.18);padding:8px;min-width:200px;display:none;animation:chatSlideUp .2s ease-out}
 .chat-menu.open{display:block}
 @keyframes chatSlideUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+/* contact page cards */
+.contact-cards{display:flex;flex-direction:column;gap:10px;margin:20px 0}
+.contact-card{display:flex;align-items:center;gap:14px;padding:14px 18px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface);text-decoration:none;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+.contact-card:hover{border-color:var(--brand);box-shadow:var(--shadow);text-decoration:none}
+.contact-card--wa:hover{border-color:#25d366}
+.contact-card-icon{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--bg-soft);color:var(--brand);flex-shrink:0}
+.contact-card--wa .contact-card-icon{background:#ecfdf5;color:#25d366}
+.contact-card strong{display:block;font-size:.95rem;font-weight:700}
+.contact-card-detail{display:block;font-size:.88rem;color:var(--muted);margin-top:1px}
 /* forms */
 .field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
 .field label{font-weight:600;font-size:.9rem}
