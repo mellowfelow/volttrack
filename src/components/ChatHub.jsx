@@ -5,6 +5,7 @@ import { CHAT, SITE } from '@/config/site'
 
 export default function ChatHub() {
   const [open, setOpen] = useState(false)
+  const [tawkOpen, setTawkOpen] = useState(false)
   const onAdmin = (usePathname() || '').startsWith('/admin')
   const [tawkReady, setTawkReady] = useState(false)
 
@@ -12,7 +13,6 @@ export default function ChatHub() {
   const waChannel = CHAT.channels.find((c) => c.type === 'whatsapp')
   const emailChannel = CHAT.channels.find((c) => c.type === 'email')
 
-  // Lazy-load Tawk.to on first interaction (scroll/click/1s timeout)
   useEffect(() => {
     if (onAdmin || !widget || widget.type !== 'tawk') return
     if (widget.value.includes('PROPERTY_ID')) return
@@ -27,6 +27,13 @@ export default function ChatHub() {
       window.Tawk_API.onLoad = () => {
         window.Tawk_API.hideWidget()
         setTawkReady(true)
+      }
+      window.Tawk_API.onChatMinimized = () => {
+        window.Tawk_API.hideWidget()
+        setTawkOpen(false)
+      }
+      window.Tawk_API.onChatHidden = () => {
+        setTawkOpen(false)
       }
       const s = document.createElement('script')
       s.async = true
@@ -51,7 +58,6 @@ export default function ChatHub() {
     return () => clearTimeout(t)
   }, [widget, onAdmin])
 
-  // Close menu when clicking outside
   useEffect(() => {
     if (!open) return
     const close = (e) => {
@@ -63,10 +69,20 @@ export default function ChatHub() {
 
   const openTawk = useCallback(() => {
     setOpen(false)
+    setTawkOpen(true)
     if (window.Tawk_API && window.Tawk_API.maximize) {
       window.Tawk_API.showWidget()
       window.Tawk_API.maximize()
     }
+  }, [])
+
+  const closeTawk = useCallback(() => {
+    if (window.Tawk_API && window.Tawk_API.minimize) {
+      window.Tawk_API.minimize()
+      window.Tawk_API.hideWidget()
+    }
+    setTawkOpen(false)
+    setOpen(true)
   }, [])
 
   if (onAdmin) return null
@@ -77,6 +93,15 @@ export default function ChatHub() {
 
   return (
     <div className="chat-hub">
+      {tawkOpen && (
+        <button
+          className="chat-toggle chat-toggle--back"
+          aria-label="Close live chat and show other contact options"
+          onClick={closeTawk}
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      )}
       <div className={`chat-menu${open ? ' open' : ''}`}>
         {widget && (
           <button className="chat-menu-item" onClick={openTawk}>
@@ -86,6 +111,12 @@ export default function ChatHub() {
             <span>Live Chat</span>
           </button>
         )}
+        <a className="chat-menu-item" href={`tel:${SITE.phone}`} onClick={() => setOpen(false)}>
+          <span className="chat-menu-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </span>
+          <span>Call {SITE.phoneDisplay}</span>
+        </a>
         {waHref && (
           <a className="chat-menu-item" href={waHref} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>
             <span className="chat-menu-icon" aria-hidden="true">
@@ -103,18 +134,20 @@ export default function ChatHub() {
           </a>
         )}
       </div>
-      <button
-        className="chat-toggle"
-        aria-label={open ? 'Close contact options' : 'Contact us'}
-        aria-expanded={open}
-        onClick={() => setOpen((o) => !o)}
-      >
-        {open ? (
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
-        ) : (
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-        )}
-      </button>
+      {!tawkOpen && (
+        <button
+          className="chat-toggle"
+          aria-label={open ? 'Close contact options' : 'Contact us'}
+          aria-expanded={open}
+          onClick={() => setOpen((o) => !o)}
+        >
+          {open ? (
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          ) : (
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          )}
+        </button>
+      )}
     </div>
   )
 }

@@ -187,6 +187,8 @@ p{margin:0 0 1em}
 .chat-hub{position:fixed;right:18px;bottom:18px;z-index:60}
 .chat-toggle{display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:var(--ink);color:#fff;border:0;cursor:pointer;box-shadow:0 4px 16px rgba(15,23,42,.25);transition:transform .2s,box-shadow .2s}
 .chat-toggle:hover{transform:scale(1.06);box-shadow:0 6px 24px rgba(15,23,42,.35)}
+.chat-toggle--back{position:fixed;right:18px;bottom:18px;z-index:61;width:40px;height:40px;background:#ef4444;box-shadow:0 2px 10px rgba(239,68,68,.35)}
+.chat-toggle--back:hover{background:#dc2626}
 .chat-menu{position:absolute;right:0;bottom:68px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.18);padding:8px;min-width:200px;display:none;animation:chatSlideUp .2s ease-out}
 .chat-menu.open{display:block}
 @keyframes chatSlideUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
