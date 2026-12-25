@@ -1,43 +1,32 @@
 'use client'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { usePathname } from 'next/navigation'
 import { CHAT, SITE } from '@/config/site'
-import { RevealEmail, RevealPhone } from '@/components/ContactReveal'
-
-const LINK_META = {
-  whatsapp: { label: 'WhatsApp', icon: '💬', href: (v) => `https://wa.me/${v}` },
-  telegram: { label: 'Telegram', icon: '✈️', href: (v) => `https://t.me/${v}` },
-  email: { label: 'Email us', icon: '✉️', href: (v) => `mailto:${v}` },
-  phone: { label: 'Call us', icon: '📞', href: (v) => `tel:${v}` },
-}
 
 export default function ChatHub() {
   const [open, setOpen] = useState(false)
   const onAdmin = (usePathname() || '').startsWith('/admin')
-  // Email addresses must never appear as plaintext in the static HTML (scrape
-  // protection + CLAUDE.md rule). The mailto: href is assembled only after mount,
-  // so the server-rendered markup carries a harmless placeholder instead.
-  const [mounted, setMounted] = useState(false)
-  useEffect(() => setMounted(true), [])
-  const hrefFor = (c) => (c.type === 'email' && !mounted ? '#' : LINK_META[c.type].href(c.value))
-  const links = CHAT.channels.filter((c) => LINK_META[c.type])
-  const widget = CHAT.channels.find((c) => ['tawk', 'crisp', 'jivochat'].includes(c.type))
+  const [tawkReady, setTawkReady] = useState(false)
 
-  // Load the Tawk.to widget shortly after mount so the chat icon appears on every
-  // page (whichever comes first: a brief idle, or the first interaction). The
-  // ChatHub lives in the root layout and does not remount on navigation, so the
-  // widget persists across client-side route changes.
+  const widget = CHAT.channels.find((c) => c.type === 'tawk')
+  const waChannel = CHAT.channels.find((c) => c.type === 'whatsapp')
+  const emailChannel = CHAT.channels.find((c) => c.type === 'email')
+
+  // Lazy-load Tawk.to on first interaction (scroll/click/1s timeout)
   useEffect(() => {
     if (onAdmin || !widget || widget.type !== 'tawk') return
-    if (widget.value.includes('PROPERTY_ID')) return // pending — do not inject placeholder
-    if (window.Tawk_API) return // already loaded (guards against a double-inject)
+    if (widget.value.includes('PROPERTY_ID')) return
+    if (window.Tawk_API) { setTawkReady(true); return }
     let loaded = false
     const load = () => {
       if (loaded || window.Tawk_API) return
       loaded = true
-      // Tawk's standard bootstrap globals, set before the embed script.
       window.Tawk_API = window.Tawk_API || {}
       window.Tawk_LoadStart = new Date()
+      window.Tawk_API.onLoad = () => {
+        window.Tawk_API.hideWidget()
+        setTawkReady(true)
+      }
       const s = document.createElement('script')
       s.async = true
       s.src = `https://embed.tawk.to/${widget.value}`
@@ -45,9 +34,6 @@ export default function ChatHub() {
       s.setAttribute('crossorigin', '*')
       document.body.appendChild(s)
 
-      // Tawk rewrites document.title to "(1) …" / "New message…" for unread
-      // agent messages (a dashboard-only setting we can't reach). Restore the
-      // real title whenever it does — the real title is whatever Next set last.
       const titleEl = document.querySelector('title')
       if (titleEl && !window.__tawkTitleGuard) {
         window.__tawkTitleGuard = true
@@ -64,46 +50,69 @@ export default function ChatHub() {
     return () => clearTimeout(t)
   }, [widget, onAdmin])
 
-  if (onAdmin || !links.length) return null
+  // Close menu when clicking outside
+  useEffect(() => {
+    if (!open) return
+    const close = (e) => {
+      if (!e.target.closest('.chat-hub')) setOpen(false)
+    }
+    document.addEventListener('click', close)
+    return () => document.removeEventListener('click', close)
+  }, [open])
 
-  // Single link channel, no expander needed
-  if (links.length === 1) {
-    const c = links[0]
-    const m = LINK_META[c.type]
-    return (
-      <div className="chat-hub">
-        <a className="chat-toggle" href={hrefFor(c)} aria-label={m.label} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          {m.icon}
-        </a>
-      </div>
-    )
-  }
+  const openTawk = useCallback(() => {
+    setOpen(false)
+    if (window.Tawk_API && window.Tawk_API.maximize) {
+      window.Tawk_API.showWidget()
+      window.Tawk_API.maximize()
+    }
+  }, [])
+
+  if (onAdmin) return null
+
+  const waHref = waChannel
+    ? `https://wa.me/${waChannel.value.replace(/[^0-9]/g, '')}`
+    : null
 
   return (
     <div className="chat-hub">
-      <div className={`chat-panel${open ? ' open' : ''}`}>
-        {links.map((c) => {
-          // Email & phone reveal the real address/number on click (scrape-safe).
-          if (c.type === 'email') return <RevealEmail key="email" className="chat-reveal" />
-          if (c.type === 'phone') return <RevealPhone key="phone" className="chat-reveal" />
-          const m = LINK_META[c.type]
-          return (
-            <a key={c.type} href={hrefFor(c)} aria-label={m.label}>
-              <span aria-hidden="true">{m.icon}</span> {m.label}
-            </a>
-          )
-        })}
-        <span className="form-note" style={{ display: 'block', padding: '6px 10px' }}>
-          Support {SITE.supportHours}
-        </span>
+      <div className={`chat-menu${open ? ' open' : ''}`}>
+        {widget && (
+          <button className="chat-menu-item" onClick={openTawk}>
+            <span className="chat-menu-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </span>
+            <span>Live Chat</span>
+          </button>
+        )}
+        {waHref && (
+          <a className="chat-menu-item" href={waHref} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>
+            <span className="chat-menu-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+            </span>
+            <span>WhatsApp</span>
+          </a>
+        )}
+        {emailChannel && (
+          <a className="chat-menu-item" href={`mailto:${emailChannel.value}`} onClick={() => setOpen(false)}>
+            <span className="chat-menu-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            </span>
+            <span>Email</span>
+          </a>
+        )}
       </div>
       <button
         className="chat-toggle"
-        aria-label="Open chat options"
+        aria-label={open ? 'Close contact options' : 'Contact us'}
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
       >
-        {open ? '✕' : '💬'}
+        {open ? (
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        ) : (
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        )}
       </button>
     </div>
   )

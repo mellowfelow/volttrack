@@ -137,6 +137,8 @@ ${SITE.description}
 
 ## Contact
 - Email: ${EMAIL}
+- Phone: ${SITE.phoneDisplay}
+- WhatsApp: ${SITE.phoneDisplay}
 - Contact page: ${base}/contact/
 
 ## Product Categories

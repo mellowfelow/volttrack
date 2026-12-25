@@ -131,14 +131,14 @@ export const SITE = {
   // Date the catalog / page copy last genuinely changed. Feeds sitemap <lastmod> for
   // pages with no date of their own. Bump it (YYYY-MM-DD) whenever products, prices or
   // page copy change — never set it to the build date, or Google learns to ignore lastmod.
-  catalogUpdated: '2026-11-28',
+  catalogUpdated: '2026-12-25',
   foundingLocation: 'United States',
   region: 'United States',
   areaServed: 'US (Lower 48 states)',
   color: '#2563eb',
   email: 'info@volttrackhub.com',
-  phone: '+15627324044',            // tel: href (E.164, no spaces)
-  phoneDisplay: '+1 562 732 4044',  // human-readable
+  phone: '+16266864650',            // tel: href (E.164, no spaces)
+  phoneDisplay: '+1 (626) 686-4650',  // human-readable
   supportHours: 'Mon–Sat 9am–6pm ET',
   currency: 'USD',
   currencySymbol: '$',
@@ -169,7 +169,7 @@ export const SITE = {
     bizNumber: null, // no public business number displayed
     channels: {
       email: 'info@volttrackhub.com',
-      whatsapp: '', // set a WhatsApp number to enable the WA reply panels; empty = feature hidden
+      whatsapp: '+16266864650',
       whatsappCountryCode: '1',
     },
     deadlineHours: 48,
@@ -223,7 +223,8 @@ export const CRYPTO_WALLETS = [
 export const CHAT = {
   channels: [
     { type: 'email', value: 'info@volttrackhub.com' },
-    { type: 'phone', value: '+15627324044' },
+    { type: 'phone', value: '+16266864650' },
+    { type: 'whatsapp', value: '+16266864650' },
     { type: 'tawk', value: '6a64dd8797935d1d490199b7/1jud02ntb' }, // Tawk.to live chat (bottom-right)
   ],
 }

@@ -14,6 +14,10 @@ const SIZES = [
   { id: 'half', label: 'Half' },
   { id: 'full', label: 'Full' },
 ]
+const DOCKS = [
+  { id: 'pinned', label: 'Pinned' },
+  { id: 'inline', label: 'Inline' },
+]
 
 // What to look for in the email for the box being edited: the line under the
 // cursor, or the box's data-follow text when it's empty or a bare number.
@@ -41,10 +45,11 @@ function needleFor(el) {
 export default function EmailPreview({ mail, to }) {
   const [view, setView] = useState('desktop')
   const [size, setSize] = useState('half')
+  const [dock, setDock] = useState(() => (typeof window !== 'undefined' && window.innerWidth < 760) ? 'inline' : 'pinned')
   const [height, setHeight] = useState(600)
   const [copied, setCopied] = useState(false)
   const [keyboard, setKeyboard] = useState(0)
-  const dock = useRef(null)
+  const dockRef = useRef(null)
   const stage = useRef(null)
   const frame = useRef(null)
   const latest = useRef(mail.html)
@@ -99,7 +104,7 @@ export default function EmailPreview({ mail, to }) {
 
   // Watch the editor: follow what is being edited, and keep that box above the dock.
   useEffect(() => {
-    const editor = dock.current?.closest('.composer')?.querySelector('.composer-edit')
+    const editor = dockRef.current?.closest('.composer')?.querySelector('.composer-edit')
     if (!editor) return
     const track = (e) => {
       needle.current = needleFor(e.target)
@@ -108,9 +113,9 @@ export default function EmailPreview({ mail, to }) {
     const reveal = (e) => {
       if (!e.target.matches('input, textarea')) return
       setTimeout(() => {
-        if (!dock.current) return
+        if (!dockRef.current) return
         const box = e.target.getBoundingClientRect()
-        const over = box.bottom - dock.current.getBoundingClientRect().top + 16
+        const over = box.bottom - dockRef.current.getBoundingClientRect().top + 16
         // Never push the top of the box under the top bar.
         const move = Math.min(over, box.top - 72)
         if (move > 0) window.scrollBy({ top: move, behavior: 'instant' })
@@ -143,10 +148,17 @@ export default function EmailPreview({ mail, to }) {
   }
 
   return (
-    <div className="composer-preview" ref={dock} style={{ bottom: keyboard }}>
+    <div className={`composer-preview${dock === 'inline' ? ' inline' : ''}`} ref={dockRef} style={dock === 'pinned' ? { bottom: keyboard } : undefined}>
       <section className="mail-preview" data-size={size} aria-label="Email preview">
         <div className="mail-preview-bar">
-          <span className="mail-preview-title">Live preview</span>
+          <span className="mail-preview-title">Preview</span>
+          <div className="seg" role="group" aria-label="Dock mode">
+            {DOCKS.map((d) => (
+              <button key={d.id} type="button" className={dock === d.id ? 'active' : ''} aria-pressed={dock === d.id} onClick={() => setDock(d.id)}>
+                {d.label}
+              </button>
+            ))}
+          </div>
           <div className="seg" role="group" aria-label="Preview type">
             {VIEWS.map((v) => (
               <button key={v.id} type="button" className={view === v.id ? 'active' : ''} aria-pressed={view === v.id} onClick={() => { setView(v.id); if (size === 'hidden') setSize('half') }}>
@@ -161,7 +173,7 @@ export default function EmailPreview({ mail, to }) {
               </button>
             ))}
           </div>
-          <button type="button" className="btn-sm" onClick={copy}>{copied ? 'Copied' : 'Copy as text'}</button>
+          <button type="button" className="btn-sm" onClick={copy}>{copied ? 'Copied' : 'Copy'}</button>
         </div>
         <dl className="mail-meta">
           <div className="meta-from"><dt>From</dt><dd>{SITE.name} · {SITE.reply.channels.email}</dd></div>

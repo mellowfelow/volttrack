@@ -171,20 +171,19 @@ p{margin:0 0 1em}
 .footer-contact-link{display:inline-flex;align-items:center;gap:8px;background:none;border:0;padding:4px 0;color:#fff;font:inherit;font-weight:600;cursor:pointer;text-align:left;text-decoration:none}
 .footer-contact-link:hover{color:var(--brand);text-decoration:underline}
 .footer-contact .muted{padding-top:4px;color:#94a3b8}
-/* chat panel reveal buttons (match the panel's link styling) */
-.chat-panel .chat-reveal{display:flex;gap:10px;align-items:center;width:100%;padding:10px;border:0;border-radius:8px;background:none;color:var(--ink);font:inherit;font-weight:600;cursor:pointer;text-align:left;text-decoration:none}
-.chat-panel .chat-reveal:hover{background:var(--bg-soft);text-decoration:none}
+/* chat menu items */
+.chat-menu-item{display:flex;gap:10px;align-items:center;width:100%;padding:10px 14px;border:0;border-radius:8px;background:none;color:var(--ink);font:inherit;font-size:.95rem;font-weight:600;cursor:pointer;text-align:left;text-decoration:none;transition:background .15s}
+.chat-menu-item:hover{background:var(--bg-soft);text-decoration:none}
+.chat-menu-icon{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--bg-soft);color:var(--brand);flex-shrink:0}
 .footer-bottom{border-top:1px solid #1e293b;margin-top:28px;padding-top:18px;font-size:.85rem;color:#94a3b8}
 .disclaimer{font-size:.8rem;color:#94a3b8;margin-top:14px;line-height:1.5}
-/* chat hub */
-/* Quick email/phone links sit bottom-LEFT so they don't overlap the Tawk.to
-   live-chat bubble (bottom-right). ChatHub also injects the Tawk script. */
+/* chat hub — single floating button, click reveals Live Chat / WhatsApp / Email */
 .chat-hub{position:fixed;left:18px;bottom:18px;z-index:60}
-.chat-toggle{width:56px;height:56px;border-radius:50%;background:var(--brand);color:#fff;border:0;font-size:1.5rem;cursor:pointer;box-shadow:0 6px 20px rgba(37,99,235,.4)}
-.chat-panel{position:absolute;left:0;bottom:68px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.18);padding:10px;min-width:210px;display:none}
-.chat-panel.open{display:block}
-.chat-panel a{display:flex;gap:10px;align-items:center;padding:10px;border-radius:8px;color:var(--ink);font-weight:600}
-.chat-panel a:hover{background:var(--bg-soft);text-decoration:none}
+.chat-toggle{display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:var(--brand);color:#fff;border:0;cursor:pointer;box-shadow:0 6px 20px rgba(37,99,235,.4);transition:transform .2s,box-shadow .2s}
+.chat-toggle:hover{transform:scale(1.08);box-shadow:0 8px 28px rgba(37,99,235,.5)}
+.chat-menu{position:absolute;left:0;bottom:68px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.18);padding:8px;min-width:200px;display:none;animation:chatSlideUp .2s ease-out}
+.chat-menu.open{display:block}
+@keyframes chatSlideUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 /* forms */
 .field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
 .field label{font-weight:600;font-size:.9rem}
